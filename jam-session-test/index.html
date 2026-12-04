@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>밴드 세션 테스트 | JAM</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0JRGB5LYK"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Z0JRGB5LYK');
+</script>
 <meta name="description" content="재미로 보는 밴드 세션 테스트 (실력과 전혀 상관없음)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JAM">
@@ -131,6 +139,8 @@ footer a{color:inherit}
 <div class="toast" id="toast">복사 완료! 친구한테 보내보자 🎵</div>
 <script>
 {
+const ga=(e,p)=>{try{if(typeof gtag==='function')gtag('event',e,Object.assign({test:'band_session'},p||{}))}catch(_){}};
+let curRes='';
 const A='https://thimxokeit.github.io/letsjam/assets/';
 const ORDER=['V','G','B','D','K','E'];
 const SLUG={V:'vocal',G:'guitar',B:'bass',D:'drums',K:'keys',E:'etc'};
@@ -179,7 +189,7 @@ function intro(){
    <p class="q">나는 어떤 밴드 세션일까?</p>
    <p class="note">재미로 보는 테스트 (실력과 전혀 상관없음)</p>
    <button class="btn" id="go">시작하기</button></div>`;
-  document.getElementById('go').onclick=()=>{clearHash();quiz()};
+  document.getElementById('go').onclick=()=>{clearHash();ga('test_start');quiz()};
 }
 function quiz(){
   const q=Q[i];
@@ -195,6 +205,7 @@ function quiz(){
 }
 function pick(n){
   if(busy)return;busy=true;ans[i]=n;
+  ga('test_answer',{question:i+1,option:n+1});
   app.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
   setTimeout(()=>{busy=false;if(++i<Q.length)quiz();else analyze()},250);
 }
@@ -210,7 +221,8 @@ function analyze(){
   setTimeout(()=>result(win,{why,out}),1200);
 }
 function result(t,d){
-  const r=T[t];
+  const r=T[t];curRes=SLUG[t];
+  ga(d?'test_complete':'result_link_open',{result:SLUG[t]});
   try{history.replaceState(null,'','#'+SLUG[t])}catch(e){}
   const mate=(m,cls,label)=>`<div class="mate ${cls}"><small>${label}</small><img src="${T[m[0]].img}" alt=""><b>${T[m[0]].name}</b><p>${m[1]}</p></div>`;
   const reasons=d?[...d.why,...d.out.filter(p=>!d.why.includes(p))]:[];
@@ -228,10 +240,11 @@ function result(t,d){
    <div class="acts">
     <button class="btn" id="share">결과 공유하기</button>
     <button class="btn sub" id="again">테스트 다시하기</button>
-    <a class="btn yel" href="${APP}" target="_blank" rel="noopener">JAM에서 진짜 밴드 멤버 찾기 🎸</a>
+    <a class="btn yel" id="appcta" href="${APP}" target="_blank" rel="noopener">JAM에서 진짜 밴드 멤버 찾기 🎸</a>
    </div></div>`;
-  document.getElementById('again').onclick=()=>{clearHash();intro();window.scrollTo(0,0)};
-  document.getElementById('share').onclick=()=>openShare(t);
+  document.getElementById('again').onclick=()=>{ga('test_retry',{result:SLUG[t]});clearHash();intro();window.scrollTo(0,0)};
+  document.getElementById('appcta').onclick=()=>ga('app_cta_click',{result:SLUG[t]});
+  document.getElementById('share').onclick=()=>{ga('share_open',{result:SLUG[t]});openShare(t)};
   window.scrollTo(0,0);
 }
 
@@ -288,10 +301,13 @@ async function openShare(t){
 }
 document.getElementById('sendimg').onclick=()=>{
   if(!shareFile)return;
+  ga('share_image',{result:curRes});
   try{navigator.clipboard.writeText(shareMsg).then(()=>toast('메시지도 복사됨! 이미지 보낸 뒤 붙여넣기 🎵'),()=>{})}catch(e){}
   navigator.share({files:[shareFile],text:shareMsg,title:'밴드 세션 테스트'}).catch(()=>{});
 };
+document.getElementById('dl').addEventListener('click',()=>ga('share_save',{result:curRes}));
 document.getElementById('copylink').onclick=()=>{
+  ga('share_copy',{result:curRes});
   const done=()=>toast('복사 완료! 카톡에 붙여넣기 🎵');
   try{navigator.clipboard.writeText(shareMsg).then(done,()=>prompt('메시지를 복사해서 공유하기',shareMsg))}catch(e){prompt('메시지를 복사해서 공유하기',shareMsg)}
 };
