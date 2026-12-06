@@ -243,7 +243,7 @@ function result(t,d){
     <a class="btn yel" id="appcta" href="${APP}" target="_blank" rel="noopener">JAM에서 진짜 밴드 멤버 찾기 🎸</a>
    </div></div>`;
   document.getElementById('again').onclick=()=>{ga('test_retry',{result:SLUG[t]});clearHash();intro();window.scrollTo(0,0)};
-  document.getElementById('appcta').onclick=()=>ga('app_cta_click',{result:SLUG[t]});
+  document.getElementById('appcta').onclick=()=>ga('app_download_click',{location:'session_test_result',store:'app_store',result:SLUG[t]});
   document.getElementById('share').onclick=()=>{ga('share_open',{result:SLUG[t]});openShare(t)};
   window.scrollTo(0,0);
 }

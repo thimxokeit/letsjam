@@ -19,13 +19,29 @@
   </div>
   <nav class="site-menu" id="site-menu" hidden>
     <a href="/about/">Sticky Studio 소개</a>
-    <a href="https://www.instagram.com/jam_stickystudio/" target="_blank">INSTAGRAM</a>
-    <a href="https://forms.gle/6JcnqBmy8Aaim5qv6" target="_blank">문의하기</a>
-    <a href="https://forms.gle/9MV6DvcKfCKQTxbXA" target="_blank">버그 제보하기</a>
+    <a href="https://www.instagram.com/jam_stickystudio/" target="_blank" data-ga-event="social_click" data-ga-location="header" data-ga-link-name="instagram">INSTAGRAM</a>
+    <a href="https://forms.gle/6JcnqBmy8Aaim5qv6" target="_blank" data-ga-event="contact_click" data-ga-location="header" data-ga-link-name="inquiry">문의하기</a>
+    <a href="https://forms.gle/9MV6DvcKfCKQTxbXA" target="_blank" data-ga-event="contact_click" data-ga-location="header" data-ga-link-name="bug_report">버그 제보하기</a>
     <a href="/terms/">이용약관</a>
     <a href="/privacy/">개인정보처리방침</a>
     <a href="/community-policy/">커뮤니티 이용규칙</a>
   </nav>
+  <script>
+    // GA4 클릭 이벤트: data-ga-event가 붙은 링크를 누르면 기록해요 (헤더·푸터·본문 공통)
+    (function () {
+      if (window.__jamGaClicks) return;
+      window.__jamGaClicks = true;
+      document.addEventListener("click", (e) => {
+        const el = e.target.closest && e.target.closest("[data-ga-event]");
+        if (!el || typeof gtag !== "function") return;
+        const params = {};
+        if (el.dataset.gaLocation) params.location = el.dataset.gaLocation;
+        if (el.dataset.gaLinkName) params.link_name = el.dataset.gaLinkName;
+        if (el.dataset.gaStore) params.store = el.dataset.gaStore;
+        try { gtag("event", el.dataset.gaEvent, params); } catch (_) {}
+      });
+    })();
+  </script>
   <script>
     (function () {
       const header = document.currentScript.closest(".site-header");
