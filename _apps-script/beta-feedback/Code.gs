@@ -9,8 +9,7 @@
  *
  * [설치]
  * 1. 응답을 받을 구글 시트를 새로 만들고 → 확장 프로그램 > Apps Script
- * 2. 이 파일을 Code.gs에 붙여넣기
- *    (예전 Apps Script 페이지도 계속 열리게 하려면 HTML 파일 'Index'도 그대로 두세요)
+ * 2. 이 파일을 Code.gs에 붙여넣기 (HTML 파일은 필요 없어요. 페이지는 GitHub Pages에 있어요)
  * 3. 함수 목록에서 setup 선택 → 실행 (권한 승인, 시트 헤더 + 드라이브 폴더 생성)
  * 4. 배포 > 새 배포 > 유형: 웹 앱
  *    - 다음 사용자로 실행: 나
@@ -28,7 +27,6 @@ const CONFIG = {
   FOLDER_NAME: 'JAM 베타 음성 피드백',
   MAX_AUDIO_MB: 10,
   MAX_TEXT_LEN: 5000,
-  PAGE_TITLE: 'JAM 안드로이드 베타테스트 🎸',
 };
 
 // beta-test/index.html의 TASKS와 순서·개수를 맞춰주세요 (헤더 이름에만 쓰여요)
@@ -60,12 +58,11 @@ function buildHeaders_() {
 
 /* ---------- 웹앱 ---------- */
 
-// 예전 Apps Script 주소로 들어온 테스터용 (Index.html이 있을 때만 동작)
+// 웹앱 주소를 브라우저로 열면 베타 페이지로 보내요 (페이지는 GitHub Pages에 있어요)
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle(CONFIG.PAGE_TITLE)
-    // HtmlService는 HTML 안의 viewport 메타태그를 무시해서 여기서 넣어야 모바일에서 정상 크기로 보여요
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1');
+  return HtmlService.createHtmlOutput(
+    '<script>window.top.location.href="https://letsjam.work/beta-test/";</script>' +
+    '<a href="https://letsjam.work/beta-test/" target="_top">JAM 베타테스트 페이지로 이동</a>');
 }
 
 // letsjam.work/beta-test 페이지에서 보내는 피드백
@@ -134,7 +131,7 @@ function setupTesters_() {
     .setBackground('#FFFAB3').setRanges([sh.getRange(2, 1, rows, n)]).build()]);
 }
 
-/* ---------- 피드백 저장 (doPost, 예전 페이지의 google.script.run 공용) ---------- */
+/* ---------- 피드백 저장 ---------- */
 
 function submitFeedback(p) {
   if (!p) throw new Error('빈 응답이에요.');
