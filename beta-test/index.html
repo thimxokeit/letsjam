@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAM 안드로이드 베타테스트 🎸</title>
+<meta name="description" content="JAM 안드로이드 베타테스터 안내와 피드백 페이지예요.">
+<!-- 테스터에게만 링크로 공유하는 페이지라 검색에는 안 나오게 해요 -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="https://thimxokeit.github.io/letsjam/assets/jam_logo_small.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAM">
+<meta property="og:url" content="https://letsjam.work/beta-test/">
+<meta property="og:title" content="JAM 안드로이드 베타테스트 🎸">
+<meta property="og:description" content="설치 방법부터 피드백까지, 여기서 한 번에 확인하세요.">
+<meta property="og:image" content="https://thimxokeit.github.io/letsjam/assets/jam_logo.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0JRGB5LYK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z0JRGB5LYK');
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --orange: #FC5C2B; --orange-hover: #FC784F; --orange-light: #FD9E81; --orange-bg: #FFECE6;
+    --yellow: #FFF231; --yellow-soft: #FFFAB3; --yellow-bg: #FFFDE6;
+    --black: #222222; --black-2: #4D4D4D; --grey: #A0A0A0; --grey-light: #D9D9D9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+    color: var(--black); background: #fff; line-height: 1.6; font-size: 16px;
+    word-break: keep-all; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* 상단 탭 */
+  .topbar {
+    position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94);
+    backdrop-filter: blur(8px); border-bottom: 1px solid #f0f0f0;
+  }
+  .topbar-inner { max-width: 640px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; margin-right: auto; }
+  .logo img { height: 28px; display: block; }
+  .tab {
+    border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--grey);
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: all .3s ease;
+  }
+  .tab.active { background: var(--black); color: #fff; }
+
+  /* 공통 */
+  .eyebrow { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: 38px; font-weight: 800; letter-spacing: -2px; line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: 26px; font-weight: 700; letter-spacing: -1px; line-height: 1.25; margin: 0 0 8px; }
+  .lead { font-size: 17px; color: var(--black-2); margin: 0; }
+  .muted { color: var(--grey); font-size: 14px; letter-spacing: -.35px; }
+  section { margin-top: 56px; }
+  .hero { padding-top: 40px; }
+  .divider { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--orange), var(--yellow)); margin: 40px 0 0; }
+  .card { background: #f9f9f9; border-radius: 24px; padding: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .info { background: #f9f9f9; border-radius: 20px; padding: 18px; }
+  .info b { display: block; font-size: 12px; color: var(--grey); font-weight: 700; margin-bottom: 4px; }
+  .info span { font-size: 15px; font-weight: 700; }
+
+  .notice { background: var(--yellow-bg); border: 2px solid var(--yellow); border-radius: 24px; padding: 22px 24px; margin-top: 20px; }
+  .notice strong { display: block; font-size: 17px; margin-bottom: 6px; }
+  .notice p { margin: 0; font-size: 15px; color: var(--black-2); }
+
+  .steps { list-style: none; padding: 0; margin: 20px 0 0; counter-reset: s; }
+  .steps li { position: relative; padding: 0 0 22px 52px; counter-increment: s; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--orange); color: #fff; font-weight: 800; display: grid; place-items: center;
+  }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--orange-bg); }
+  .steps b { display: block; font-size: 16px; }
+  .steps p { margin: 2px 0 0; font-size: 15px; color: var(--black-2); }
+  .link-btn {
+    display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 999px;
+    background: var(--orange-bg); color: var(--orange); font-weight: 700; font-size: 14px; text-decoration: none;
+    transition: all .3s ease;
+  }
+  .link-btn:hover { background: var(--orange); color: #fff; }
+
+  .task { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 20px; background: #f9f9f9; margin-top: 10px; }
+  .task .emoji { font-size: 26px; line-height: 1; }
+  .task b { display: block; font-size: 16px; }
+  .task p { margin: 2px 0 0; font-size: 14px; color: var(--black-2); }
+
+  .cta {
+    display: block; width: 100%; margin-top: 40px; padding: 18px; border: 0; border-radius: 20px;
+    background: var(--orange); color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+    transition: all .3s ease; box-shadow: 0 6px 18px rgba(252,92,43,.25);
+  }
+  .cta:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(252,92,43,.3); }
+  .cta:disabled { background: var(--grey-light); box-shadow: none; transform: none; cursor: default; }
+
+  /* 폼 */
+  .field { margin-top: 18px; }
+  label.lbl { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .req { color: var(--orange); }
+  input[type=text], input[type=email], textarea {
+    width: 100%; font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid var(--grey-light);
+    border-radius: 16px; background: #fff; color: var(--black); transition: border-color .3s ease;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--orange); }
+  textarea { min-height: 96px; resize: vertical; }
+  .fcard { background: #f9f9f9; border-radius: 24px; padding: 22px 20px; margin-top: 14px; }
+  .fcard .head { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
+  .fcard .head b { font-size: 16px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1.5px solid var(--grey-light); background: #fff; color: var(--black-2); font: inherit; font-size: 14px;
+    font-weight: 600; padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: all .3s ease;
+  }
+  .chip.on { border-color: var(--orange); background: var(--orange); color: #fff; }
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .scale .chip { padding: 10px 0; text-align: center; }
+  .scale-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--grey); margin-top: 6px; }
+  .hidden { display: none !important; }
+
+  .file-box { border: 2px dashed var(--orange-light); border-radius: 20px; padding: 20px; text-align: center; background: #fff; }
+  .file-box input { display: none; }
+  .file-box label { cursor: pointer; color: var(--orange); font-weight: 700; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--black-2); }
+  .consent input { width: 20px; height: 20px; accent-color: var(--orange); margin-top: 2px; flex-shrink: 0; }
+  .error { color: #d93025; font-size: 14px; margin-top: 12px; font-weight: 600; }
+  .saved { font-size: 12px; color: var(--grey); text-align: center; margin-top: 10px; }
+
+  .done { text-align: center; padding-top: 80px; }
+  .done .big { font-size: 64px; }
+
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #ebebeb; font-size: 13px; color: var(--grey); }
+  footer a { color: var(--grey); margin-right: 14px; }
+
+  @media (min-width: 720px) { h1 { font-size: 52px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="/" aria-label="JAM 홈"><img src="https://thimxokeit.github.io/letsjam/assets/jam_logo.png" alt="JAM"></a>
+    <button class="tab active" data-go="guide">1. 안내</button>
+    <button class="tab" data-go="form">2. 피드백</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ 1. 안내 ============ -->
+  <main id="page-guide">
+    <div class="hero">
+      <p class="eyebrow">Android Beta</p>
+      <h1>JAM 베타테스터가<br>되어주셔서 고마워요 🎸</h1>
+      <p class="lead">인터뷰 없이, 편한 시간에 혼자 써보고 느낀 점만 남겨주시면 돼요. 정답은 없으니 솔직하게 말씀해 주세요!</p>
+      <div class="grid">
+        <div class="info"><b>📅 테스트 기간</b><span id="cfg-period"></span></div>
+        <div class="info"><b>⏱️ 소요 시간</b><span>20~30분</span></div>
+        <div class="info"><b>🎁 참여 혜택</b><span id="cfg-reward"></span></div>
+        <div class="info"><b>📝 피드백 마감</b><span id="cfg-deadline"></span></div>
+      </div>
+      <div class="notice">
+        <strong>🙏 딱 하나만 꼭 지켜주세요</strong>
+        <p>테스트 기간 <b>14일 동안 앱을 지우지 말고</b>, 하루에 한 번쯤 가볍게 열어봐 주세요. 구글 플레이에 정식 출시하려면 테스터분들이 2주 동안 참여해 주셔야 하거든요.</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <section>
+      <p class="eyebrow">Step 1</p>
+      <h2>앱 설치하기 📲</h2>
+      <p class="muted">베타 신청할 때 알려주신 구글 계정으로 진행해 주세요.</p>
+      <ol class="steps" id="install-steps"></ol>
+    </section>
+
+    <section>
+      <p class="eyebrow">Step 2</p>
+      <h2>이것들을 해봐 주세요 🎵</h2>
+      <p class="muted">순서대로 안 해도 괜찮아요. 막히면 넘어가셔도 돼요. 막힌 지점이 저희한테는 제일 귀한 피드백이에요!</p>
+      <div id="task-list"></div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Step 3</p>
+      <h2>느낀 점 남기기 🎤</h2>
+      <div class="card" style="margin-top:16px">
+        <p style="margin:0 0 8px"><b>✍️ 글로 남기기</b><br><span class="muted">과제마다 짧게 한두 줄이면 충분해요.</span></p>
+        <p style="margin:0"><b>🎙️ 말로 남기기</b><br><span class="muted">쓰는 게 귀찮으면 휴대폰 녹음 앱으로 써보면서 혼잣말하듯 녹음해서 첨부해 주세요. "어? 이건 어디 있지?" 같은 말도 정말 도움이 돼요.</span></p>
+      </div>
+      <button class="cta" data-go="form">피드백 남기러 가기 →</button>
+    </section>
+
+    <footer>
+      <div style="margin-bottom:10px">
+        <a id="cfg-contact" target="_blank" data-ga-event="contact_click" data-ga-location="beta_test" data-ga-link-name="inquiry">문의하기</a>
+        <a id="cfg-bug" target="_blank" data-ga-event="contact_click" data-ga-location="beta_test" data-ga-link-name="bug_report">버그 제보하기</a>
+        <a href="/privacy/">개인정보처리방침</a>
+      </div>
+      © 2026 JAM by Sticky Studio
+    </footer>
+  </main>
+
+  <!-- ============ 2. 피드백 ============ -->
+  <main id="page-form" class="hidden">
+    <div class="hero">
+      <p class="eyebrow">Feedback</p>
+      <h1>써보니 어떠셨어요? 🎶</h1>
+      <p class="lead">아직 안 해본 과제는 비워두셔도 괜찮아요. 작성 중인 내용은 이 기기에 자동으로 저장돼요.</p>
+    </div>
+
+    <form id="fb" novalidate>
+      <section style="margin-top:36px">
+        <h2>기본 정보</h2>
+        <div class="field">
+          <label class="lbl" for="nickname">닉네임 <span class="req">*</span></label>
+          <input type="text" id="nickname" maxlength="30" placeholder="예: 주말드러머">
+        </div>
+        <div class="field">
+          <label class="lbl" for="email">이메일 <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="교환권 보내드릴 주소예요">
+        </div>
+        <div class="field">
+          <label class="lbl" for="device">휴대폰 기종</label>
+          <input type="text" id="device" maxlength="60" placeholder="예: 갤럭시 S24, 픽셀 8">
+        </div>
+      </section>
+
+      <section style="margin-top:44px">
+        <h2>과제별 피드백</h2>
+        <p class="muted">해본 과제만 골라서 남겨주세요.</p>
+        <div id="task-forms"></div>
+      </section>
+
+      <section style="margin-top:44px">
+        <h2>전체적으로는요</h2>
+        <div class="fcard">
+          <label class="lbl">JAM, 전체적으로 만족스러웠나요? <span class="req">*</span></label>
+          <div class="scale" data-name="overall"></div>
+          <div class="scale-cap"><span>별로예요</span><span>최고예요</span></div>
+        </div>
+        <div class="fcard">
+          <label class="lbl">밴드 하는 친구에게 추천할 것 같나요?</label>
+          <div class="scale" data-name="recommend"></div>
+          <div class="scale-cap"><span>안 할 것 같아요</span><span>꼭 할래요</span></div>
+        </div>
+        <div class="field"><label class="lbl" for="liked">😊 좋았던 점</label><textarea id="liked"></textarea></div>
+        <div class="field"><label class="lbl" for="disliked">😕 아쉽거나 불편했던 점</label><textarea id="disliked"></textarea></div>
+        <div class="field"><label class="lbl" for="wish">✨ 있었으면 하는 기능</label><textarea id="wish"></textarea></div>
+        <div class="field"><label class="lbl" for="bugs">🐛 버그나 오류</label><textarea id="bugs" placeholder="어떤 화면에서 뭘 했을 때 그랬는지 알려주시면 고치기 쉬워요"></textarea></div>
+      </section>
+
+      <section style="margin-top:44px">
+        <h2>🎙️ 음성 피드백 <span class="muted" style="font-weight:600">(선택)</span></h2>
+        <p class="muted">녹음 앱으로 녹음한 파일을 올려주세요. 10MB 이하(대략 10분 이내)면 돼요.</p>
+        <div class="file-box" style="margin-top:12px">
+          <input type="file" id="audio" accept="audio/*,.m4a,.mp3,.aac,.amr,.3gp,.wav,.ogg">
+          <label for="audio" id="audio-label">+ 녹음 파일 선택하기</label>
+          <div class="muted" id="audio-info" style="margin-top:6px"></div>
+        </div>
+      </section>
+
+      <section style="margin-top:44px">
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span><b>개인정보 수집·이용에 동의해요 <span class="req">*</span></b><br>
+          닉네임·이메일·기종·피드백 내용·음성 파일을 베타테스트 개선과 교환권 발송에만 쓰고, 테스트가 끝나면 이메일과 음성 파일은 파기해요.</span>
+        </label>
+        <div class="error hidden" id="err"></div>
+        <button type="submit" class="cta" id="submit">피드백 보내기 🎸</button>
+        <div class="saved" id="saved"></div>
+      </section>
+    </form>
+  </main>
+
+  <!-- ============ 완료 ============ -->
+  <main id="page-done" class="hidden">
+    <div class="done">
+      <div class="big">🎉</div>
+      <h1>고마워요!</h1>
+      <p class="lead">보내주신 피드백은 저희 셋이 한 줄 한 줄 다 읽어볼게요.<br>남은 테스트 기간 동안 앱은 지우지 말아 주세요 🙏</p>
+      <button class="cta" id="again" style="background:var(--black); box-shadow:none">피드백 하나 더 남기기</button>
+    </div>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   여기만 고치면 돼요 (링크·날짜·과제·저장 주소)
+   ========================================================= */
+const PAGE = {
+  period: '12/8(화) ~ 12/21(월)',
+  deadline: '12/21(월)까지',
+  reward: '스타벅스 교환권',
+  groupUrl: '',   // 테스터를 구글 그룹으로 관리하면 그룹 링크, 이메일 목록이면 비워두기
+  optInUrl: 'https://play.google.com/apps/testing/패키지명',   // Play Console > 비공개 테스트 > 테스터 > 웹에서 참여 링크
+  storeUrl: 'https://play.google.com/store/apps/details?id=패키지명',
+  contactUrl: 'https://forms.gle/6JcnqBmy8Aaim5qv6',
+  bugUrl: 'https://forms.gle/9MV6DvcKfCKQTxbXA',
+  // Apps Script 웹 앱 URL (…/exec). _apps-script/beta-feedback/Code.gs 의 doPost가 받아요.
+  // 비워두면 미리보기 모드라 실제로 저장되지 않아요.
+  scriptUrl: '',
+};
+
+// _apps-script/beta-feedback/Code.gs 의 TASK_LABELS와 순서·개수 맞추기
+const TASKS = [
+  { emoji: '🙋', title: '가입하고 프로필 만들기', desc: '내 악기, 좋아하는 장르, 활동 지역을 채워보세요.' },
+  { emoji: '💛', title: '모집글 둘러보고 찜하기', desc: '마음에 드는 멤버·밴드 모집글을 하나 찜해보세요.' },
+  { emoji: '📝', title: '모집글 하나 써보기', desc: '실제로 구하는 세션이 없어도 괜찮아요. 써보고 지우셔도 돼요.' },
+  { emoji: '🎸', title: '합주실 찾아보기', desc: '자주 가는 동네 합주실을 찾아서 상세 정보를 열어보세요.' },
+  { emoji: '📌', title: '찜 목록에서 다시 찾기', desc: '아까 찜한 모집글과 합주실을 찜 목록에서 찾아보세요.' },
+];
+/* ========================================================= */
+
+const MAX_AUDIO_MB = 10;
+const DRAFT_KEY = 'jam-beta-draft-v1';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* ---------- GA4 이벤트 ---------- */
+function track(name, params) {
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+// data-ga-event가 붙은 링크를 누르면 기록해요 (사이트 공통 헤더와 같은 방식)
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-ga-event]');
+  if (!el) return;
+  const p = {};
+  if (el.dataset.gaLocation) p.location = el.dataset.gaLocation;
+  if (el.dataset.gaLinkName) p.link_name = el.dataset.gaLinkName;
+  track(el.dataset.gaEvent, p);
+});
+
+/* ---------- 안내 페이지 렌더 ---------- */
+$('#cfg-period').textContent = PAGE.period;
+$('#cfg-deadline').textContent = PAGE.deadline;
+$('#cfg-reward').textContent = PAGE.reward;
+$('#cfg-contact').href = PAGE.contactUrl;
+$('#cfg-bug').href = PAGE.bugUrl;
+
+const steps = [
+  { t: '구글 계정 확인하기', d: 'Play 스토어 앱 오른쪽 위 프로필에서, 베타 신청 때 알려주신 계정으로 로그인돼 있는지 확인해 주세요.' },
+];
+if (PAGE.groupUrl) steps.push({ t: '테스터 그룹 가입하기', d: '아래 링크에서 그룹 가입 버튼을 눌러주세요.', url: PAGE.groupUrl, btn: '그룹 가입하러 가기', ga: 'group' });
+steps.push(
+  { t: '테스터 참여하기', d: '링크를 열고 "테스터 되기"를 눌러주세요.', url: PAGE.optInUrl, btn: '테스트 참여 링크 열기', ga: 'opt_in' },
+  { t: 'JAM 설치하기', d: 'Play 스토어에서 JAM을 설치해 주세요. 참여 직후에는 검색이 안 될 수 있어서, 몇 분 뒤에 아래 버튼으로 들어가는 게 확실해요.', url: PAGE.storeUrl, btn: 'Play 스토어에서 열기', ga: 'play_store' },
+);
+$('#install-steps').innerHTML = steps.map(s => `
+  <li><b>${s.t}</b><p>${s.d}</p>${s.url ? `<a class="link-btn" href="${s.url}" target="_blank" data-ga-event="beta_link_click" data-ga-location="beta_test" data-ga-link-name="${s.ga}">${s.btn} ↗</a>` : ''}</li>`).join('');
+
+$('#task-list').innerHTML = TASKS.map(t => `
+  <div class="task"><span class="emoji">${t.emoji}</span><div><b>${t.title}</b><p>${t.desc}</p></div></div>`).join('');
+
+/* ---------- 폼 렌더 ---------- */
+const STATUS = ['해봤어요', '하다가 막혔어요', '안 해봤어요'];
+$('#task-forms').innerHTML = TASKS.map((t, i) => `
+  <div class="fcard" data-task="${i}">
+    <div class="head"><span style="font-size:22px">${t.emoji}</span><b>${t.title}</b></div>
+    <div class="chips" data-name="t${i}_status" style="margin-top:10px">
+      ${STATUS.map(s => `<button type="button" class="chip" data-v="${s}">${s}</button>`).join('')}
+    </div>
+    <div class="task-detail hidden">
+      <div class="field">
+        <label class="lbl">얼마나 쉬웠나요?</label>
+        <div class="scale" data-name="t${i}_ease"></div>
+        <div class="scale-cap"><span>어려웠어요</span><span>쉬웠어요</span></div>
+      </div>
+      <div class="field">
+        <label class="lbl">한마디</label>
+        <textarea data-name="t${i}_comment" placeholder="어디서 헷갈렸는지, 뭐가 좋았는지"></textarea>
+      </div>
+    </div>
+  </div>`).join('');
+
+$$('.scale').forEach(el => {
+  el.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" class="chip" data-v="${n}">${n}</button>`).join('');
+});
+
+// 칩 선택 (같은 칩 다시 누르면 해제)
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chips .chip, .scale .chip');
+  if (!chip) return;
+  const group = chip.parentElement;
+  const wasOn = chip.classList.contains('on');
+  $$('.chip', group).forEach(c => c.classList.remove('on'));
+  if (!wasOn) chip.classList.add('on');
+  syncTaskDetail(group);
+  saveDraft();
+});
+
+function chipValue(name) {
+  const on = $(`[data-name="${name}"] .chip.on`);
+  return on ? on.dataset.v : '';
+}
+function setChip(name, v) {
+  const group = $(`[data-name="${name}"]`);
+  if (!group) return;
+  $$('.chip', group).forEach(c => c.classList.toggle('on', c.dataset.v === String(v)));
+  syncTaskDetail(group);
+}
+function syncTaskDetail(group) {
+  const card = group.closest('[data-task]');
+  if (!card || !/_status$/.test(group.dataset.name)) return;
+  const v = chipValue(group.dataset.name);
+  $('.task-detail', card).classList.toggle('hidden', !v || v === '안 해봤어요');
+}
+
+/* ---------- 페이지 전환 ---------- */
+// letsjam.work/beta-test/#feedback 으로 들어오면 바로 피드백 탭이 열려요 (리마인드 메시지용)
+function go(page) {
+  ['guide', 'form', 'done'].forEach(p => $('#page-' + p).classList.toggle('hidden', p !== page));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.go === page));
+  const hash = page === 'form' ? '#feedback' : '';
+  if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-go]');
+  if (btn) go(btn.dataset.go);
+});
+if (location.hash === '#feedback') go('form');
+
+/* ---------- 임시 저장 (이 기기 브라우저에만) ---------- */
+const TEXT_IDS = ['nickname', 'email', 'device', 'liked', 'disliked', 'wish', 'bugs'];
+function collect() {
+  const d = { tasks: TASKS.map((_, i) => ({
+    status: chipValue(`t${i}_status`),
+    ease: chipValue(`t${i}_ease`),
+    comment: $(`[data-name="t${i}_comment"]`).value,
+  })) };
+  TEXT_IDS.forEach(id => d[id] = $('#' + id).value);
+  d.overall = chipValue('overall');
+  d.recommend = chipValue('recommend');
+  d.consent = $('#consent').checked;
+  return d;
+}
+let saveTimer;
+function saveDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(collect()));
+      $('#saved').textContent = '임시 저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { /* 저장이 안 되는 환경이면 조용히 넘어가요 */ }
+  }, 500);
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (!d) return;
+    TEXT_IDS.forEach(id => { if (d[id]) $('#' + id).value = d[id]; });
+    (d.tasks || []).forEach((t, i) => {
+      if (i >= TASKS.length) return;
+      setChip(`t${i}_status`, t.status);
+      setChip(`t${i}_ease`, t.ease);
+      $(`[data-name="t${i}_comment"]`).value = t.comment || '';
+    });
+    setChip('overall', d.overall);
+    setChip('recommend', d.recommend);
+    $('#consent').checked = !!d.consent;
+  } catch (e) {}
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+$('#fb').addEventListener('input', saveDraft);
+loadDraft();
+
+/* ---------- 음성 파일 ---------- */
+let audioFile = null;
+$('#audio').addEventListener('change', e => {
+  const f = e.target.files[0];
+  audioFile = null;
+  $('#audio-info').textContent = '';
+  if (!f) return;
+  if (f.size > MAX_AUDIO_MB * 1024 * 1024) {
+    $('#audio-info').textContent = `⚠️ ${MAX_AUDIO_MB}MB가 넘어요. 조금 짧게 나눠서 녹음해 주세요.`;
+    e.target.value = '';
+    return;
+  }
+  audioFile = f;
+  $('#audio-label').textContent = '다른 파일로 바꾸기';
+  $('#audio-info').textContent = `🎧 ${f.name} (${(f.size / 1024 / 1024).toFixed(1)}MB)`;
+});
+function readAudio(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve({
+      name: f.name,
+      mimeType: f.type || guessMime(f.name),
+      data: String(r.result).split(',')[1],
+    });
+    r.onerror = () => reject(new Error('파일을 읽지 못했어요.'));
+    r.readAsDataURL(f);
+  });
+}
+function guessMime(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  return { m4a: 'audio/mp4', mp3: 'audio/mpeg', aac: 'audio/aac', amr: 'audio/amr', '3gp': 'audio/3gpp',
+    wav: 'audio/wav', ogg: 'audio/ogg' }[ext] || 'audio/mpeg';
+}
+
+/* ---------- 제출 ---------- */
+function showError(msg) {
+  const el = $('#err');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+$('#fb').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#err').classList.add('hidden');
+  const d = collect();
+  if (!d.nickname.trim()) return showError('닉네임을 입력해 주세요.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return showError('이메일 주소를 확인해 주세요.');
+  if (!d.overall) return showError('전체 만족도를 골라 주세요.');
+  if (!d.consent) return showError('개인정보 수집·이용에 동의해 주세요.');
+
+  const btn = $('#submit');
+  btn.disabled = true;
+  btn.textContent = audioFile ? '녹음 파일 올리는 중…' : '보내는 중…';
+  try {
+    d.userAgent = navigator.userAgent;
+    d.audio = audioFile ? await readAudio(audioFile) : null;
+    await send(d);
+    track('beta_feedback_submit', { overall: Number(d.overall), has_audio: audioFile ? 1 : 0 });
+    clearDraft();
+    go('done');
+  } catch (err) {
+    showError((err && err.message) || '전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '피드백 보내기 🎸';
+  }
+});
+
+// Apps Script doPost로 보내요.
+// Content-Type을 text/plain으로 두면 브라우저가 CORS 사전 요청(OPTIONS)을 보내지 않아서
+// Apps Script에서도 막히지 않고, 응답(JSON)도 읽을 수 있어요.
+async function send(d) {
+  if (!PAGE.scriptUrl) {
+    console.log('[미리보기] PAGE.scriptUrl이 비어 있어 전송 흉내만 내요', d);
+    return new Promise(r => setTimeout(r, 700));
+  }
+  let res;
+  try {
+    res = await fetch(PAGE.scriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(d),
+      redirect: 'follow',
+    });
+  } catch (e) {
+    throw new Error('인터넷 연결을 확인하고 다시 시도해 주세요. 작성한 내용은 그대로 남아 있어요.');
+  }
+  let out = null;
+  try { out = await res.json(); } catch (e) {}
+  if (!out) throw new Error('서버 응답을 읽지 못했어요. 잠시 후 다시 시도해 주세요.');
+  if (!out.ok) throw new Error(out.error || '전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+  return out;
+}
+
+$('#again').addEventListener('click', () => {
+  $('#fb').reset();
+  $$('.chip.on').forEach(c => c.classList.remove('on'));
+  $$('.task-detail').forEach(el => el.classList.add('hidden'));
+  audioFile = null;
+  $('#audio-info').textContent = '';
+  $('#audio-label').textContent = '+ 녹음 파일 선택하기';
+  $('#saved').textContent = '';
+  go('form');
+});
+</script>
+</body>
+</html>
