@@ -38,8 +38,48 @@
         if (el.dataset.gaLocation) params.location = el.dataset.gaLocation;
         if (el.dataset.gaLinkName) params.link_name = el.dataset.gaLinkName;
         if (el.dataset.gaStore) params.store = el.dataset.gaStore;
+        if (el.dataset.gaCt) params.ct = el.dataset.gaCt;
         try { gtag("event", el.dataset.gaEvent, params); } catch (_) {}
       });
+    })();
+
+    // App Store 링크의 ct를 유입 경로에 맞춰 바꿔요
+    // 예: ?utm_source=ig&utm_medium=paid → ct=lp-ig-paid, UTM이 없으면 ct=landingpage
+    // 같은 탭에서 다른 페이지로 이동해도 sessionStorage로 유입 정보를 유지해요
+    (function () {
+      var APP_LINK = "apps.apple.com/app/apple-store/id6759896230";
+      var p = new URLSearchParams(location.search);
+      var src = (p.get("utm_source") || "").toLowerCase();
+      var med = (p.get("utm_medium") || "").toLowerCase();
+      var fromUrl = src ? src + (med ? "-" + med : "") : "";
+      var saved = fromUrl;
+      try {
+        if (fromUrl) sessionStorage.setItem("jam_src", fromUrl);
+        saved = sessionStorage.getItem("jam_src") || fromUrl;
+      } catch (_) {}
+
+      var ct = saved
+        ? ("lp-" + saved).replace(/[^a-z0-9-]/g, "").slice(0, 40)
+        : "landingpage";
+
+      function apply() {
+        document
+          .querySelectorAll('a[href*="' + APP_LINK + '"]')
+          .forEach(function (a) {
+            try {
+              var u = new URL(a.href);
+              u.searchParams.set("ct", ct);
+              a.href = u.toString();
+              // 클릭 이벤트(app_download_click)에도 같은 ct를 남겨요
+              a.dataset.gaCt = ct;
+            } catch (_) {}
+          });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", apply);
+      } else {
+        apply();
+      }
     })();
   </script>
   <script>
