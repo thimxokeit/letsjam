@@ -4,7 +4,7 @@
  * 이 파일은 저장소에 보관만 하는 사본이에요. 실제로는 구글 시트에 붙은 Apps Script 편집기에 붙여넣어 써요.
  * (폴더 이름이 _로 시작해서 letsjam.work에는 올라가지 않아요)
  *
- * 안내·피드백 페이지는 https://letsjam.work/beta-test/ (저장소의 beta-test/index.html) 에 있고,
+ * 안내·피드백 페이지는 https://thimxokeit.github.io/letsjam/android-beta-test/ (저장소의 android-beta-test/index.html) 에 있고,
  * 그 페이지가 이 웹앱의 /exec 주소로 POST를 보내면 doPost가 받아서 시트에 저장해요.
  *
  * [설치]
@@ -14,7 +14,7 @@
  * 4. 배포 > 새 배포 > 유형: 웹 앱
  *    - 다음 사용자로 실행: 나
  *    - 액세스 권한: 모든 사용자
- * 5. 웹 앱 URL(…/exec)을 beta-test/index.html의 PAGE.scriptUrl에 넣기
+ * 5. 웹 앱 URL(…/exec)을 android-beta-test/index.html의 PAGE.scriptUrl에 넣기
  *
  * 코드를 수정한 뒤에는 '배포 관리 > 수정(연필) > 버전: 새 버전'으로 다시 배포해야 반영돼요.
  * 이렇게 하면 /exec 주소는 그대로라서 페이지를 고칠 필요가 없어요.
@@ -29,7 +29,7 @@ const CONFIG = {
   MAX_TEXT_LEN: 5000,
 };
 
-// beta-test/index.html의 TASKS와 순서·개수를 맞춰주세요 (헤더 이름에만 쓰여요)
+// android-beta-test/index.html의 TASKS와 순서·개수를 맞춰주세요 (헤더 이름에만 쓰여요)
 const TASK_LABELS = [
   '가입·프로필',
   '모집글 찜하기',
@@ -61,11 +61,11 @@ function buildHeaders_() {
 // 웹앱 주소를 브라우저로 열면 베타 페이지로 보내요 (페이지는 GitHub Pages에 있어요)
 function doGet() {
   return HtmlService.createHtmlOutput(
-    '<script>window.top.location.href="https://letsjam.work/beta-test/";</script>' +
-    '<a href="https://letsjam.work/beta-test/" target="_top">JAM 베타테스트 페이지로 이동</a>');
+    '<script>window.top.location.href="https://thimxokeit.github.io/letsjam/android-beta-test/";</script>' +
+    '<a href="https://thimxokeit.github.io/letsjam/android-beta-test/" target="_top">JAM 베타테스트 페이지로 이동</a>');
 }
 
-// letsjam.work/beta-test 페이지에서 보내는 피드백
+// android-beta-test 페이지에서 보내는 피드백
 // 페이지는 Content-Type: text/plain 으로 JSON을 보내요 (브라우저 CORS 사전 요청을 피하려고)
 function doPost(e) {
   let out;

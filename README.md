@@ -34,7 +34,7 @@
   - `/terms/` — 이용약관
   - `/privacy/` — 개인정보처리방침
   - `/community-policy/` — 커뮤니티 이용규칙
-  - `/beta-test/` — 안드로이드 베타테스터 안내 + 피드백 폼 (검색 제외 `noindex`, `#feedback`으로 피드백 탭 바로 열기). 피드백은 Apps Script 웹앱(`_apps-script/beta-feedback/Code.gs`의 `doPost`)으로 보내 구글 시트·드라이브에 저장
+  - `/android-beta-test/` — 안드로이드 베타테스터 안내 + 피드백 폼 (검색 제외 `noindex`, `#feedback`으로 피드백 탭 바로 열기). 피드백은 Apps Script 웹앱(`_apps-script/beta-feedback/Code.gs`의 `doPost`)으로 보내 구글 시트·드라이브에 저장
 - **공통 헤더/푸터** — Jekyll `{% include %}`로 모든 페이지에서 로고 헤더, 회사 소개/SNS/약관/문의·버그 제보 링크가 담긴 푸터 재사용
 - **Open Graph 메타태그** — 링크 공유 시 썸네일·설명 노출
 - **Google Analytics (gtag.js)** 연동
