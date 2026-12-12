@@ -134,15 +134,6 @@ gtag('config', 'G-Z0JRGB5LYK');
   .error { color: #d93025; font-size: 14px; margin-top: 12px; font-weight: 600; }
   .saved { font-size: 12px; color: var(--grey); text-align: center; margin-top: 10px; }
 
-  .rec { background: var(--orange-bg); border: 2px solid var(--orange-light); border-radius: 24px; padding: 22px 22px 18px; margin-top: 24px; }
-  .rec strong { display: block; font-size: 17px; margin-bottom: 4px; }
-  .rec > p { margin: 0; font-size: 15px; color: var(--black-2); }
-  .rec ol { margin: 12px 0 0; padding-left: 20px; font-size: 15px; color: var(--black-2); }
-  .rec li { margin-bottom: 6px; }
-  .rec li b { color: var(--black); }
-  .rec .tip { margin-top: 10px; font-size: 13px; color: var(--grey); }
-  .rec-mini { display: flex; gap: 10px; align-items: flex-start; background: var(--orange-bg); border-radius: 20px; padding: 16px 18px; margin-top: 16px; font-size: 15px; color: var(--black-2); }
-  .rec-mini button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--orange); cursor: pointer; text-decoration: underline; }
   .link-wait { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--grey); }
 
   .qa-help { background: #f9f9f9; border-radius: 24px; padding: 20px 22px; margin-top: 24px; font-size: 15px; color: var(--black-2); }
@@ -203,7 +194,6 @@ gtag('config', 'G-Z0JRGB5LYK');
       <p class="eyebrow">Step 2</p>
       <h2>앱 기능 사용해보기 🎵</h2>
       <p class="muted">순서대로 안 해도 괜찮아요. 막히면 넘어가셔도 돼요. 막힌 지점이 저희한테는 제일 귀한 피드백이에요!</p>
-      <div class="rec-mini"><span>🎙️</span><span><b>시작하기 전에 녹음부터 켜주세요!</b> 써보면서 혼잣말하듯 말해주시면 돼요. <button type="button" data-go="form">녹음 방법 보기</button></span></div>
       <div id="task-list"></div>
     </section>
 
@@ -216,10 +206,9 @@ gtag('config', 'G-Z0JRGB5LYK');
 
     <section>
       <p class="eyebrow">Step 3</p>
-      <h2>느낀 점 남기기 🎤</h2>
+      <h2>느낀 점 남기기 📝</h2>
       <div class="card" style="margin-top:16px">
-        <p style="margin:0 0 8px"><b>✍️ 글로 남기기</b><br><span class="muted">질문마다 짧게 한두 줄이면 충분해요.</span></p>
-        <p style="margin:0"><b>🎙️ 말로 남기기</b><br><span class="muted">쓰는 게 귀찮으면 휴대폰 녹음 앱으로 써보면서 혼잣말하듯 녹음해서 첨부해 주세요. "어? 이건 어디 있지?" 같은 말도 정말 도움이 돼요.</span></p>
+        <p style="margin:0"><b>✍️ 피드백 탭에서 질문에 답해주세요</b><br><span class="muted">질문마다 짧게 한두 줄이면 충분해요.</span></p>
       </div>
       <button class="cta" data-go="form">피드백 남기러 가기 →</button>
     </section>
@@ -327,17 +316,6 @@ gtag('config', 'G-Z0JRGB5LYK');
       <h1>써보니 어떠셨어요? 🎶</h1>
       <p class="lead">아직 안 해본 과제는 비워두셔도 괜찮아요. 작성 중인 내용은 이 기기에 자동으로 저장돼요.</p>
 
-      <div class="rec">
-        <strong>🎙️ 과제 시작 전에 녹음부터 켜주세요</strong>
-        <p>처음 앱을 여는 순간부터 녹음하면서 써보면 제일 좋아요. 쓰면서 드는 생각을 혼잣말하듯 그대로 말해 주세요.</p>
-        <ol>
-          <li>휴대폰 <b>녹음 앱</b>(갤럭시는 '음성 녹음')을 열고 <b>녹음 시작</b></li>
-          <li>홈 화면으로 나와서 <b>JAM을 열고</b> 과제를 해보기 (녹음은 계속 켜져 있어요)</li>
-          <li>"이 버튼은 뭐지?", "여기서 막혔네", "이건 편하다" 처럼 <b>떠오르는 대로 말하기</b></li>
-          <li>다 했으면 녹음을 멈추고, 이 페이지 아래 <b>음성 피드백</b>에 파일 올리기</li>
-        </ol>
-        <p class="tip">💡 10MB(약 10분)가 넘으면 과제 몇 개씩 나눠서 녹음해 주세요. 녹음이 어려우면 아래에 글로만 남겨주셔도 괜찮아요.</p>
-      </div>
     </div>
 
     <form id="fb" novalidate>
@@ -387,20 +365,10 @@ gtag('config', 'G-Z0JRGB5LYK');
       </section>
 
       <section style="margin-top:44px">
-        <h2>🎙️ 음성 피드백 <span class="muted" style="font-weight:600">(선택)</span></h2>
-        <p class="muted">녹음 앱으로 녹음한 파일을 올려주세요. 10MB 이하(대략 10분 이내)면 돼요.</p>
-        <div class="file-box" style="margin-top:12px">
-          <input type="file" id="audio" accept="audio/*,.m4a,.mp3,.aac,.amr,.3gp,.wav,.ogg">
-          <label for="audio" id="audio-label">+ 녹음 파일 선택하기</label>
-          <div class="muted" id="audio-info" style="margin-top:6px"></div>
-        </div>
-      </section>
-
-      <section style="margin-top:44px">
         <label class="consent">
           <input type="checkbox" id="consent">
           <span><b>개인정보 수집·이용에 동의해요 <span class="req">*</span></b><br>
-          닉네임·이메일·기종·피드백 내용·음성 파일을 베타테스트 개선과 교환권 발송에만 쓰고, 테스트가 끝나면 이메일과 음성 파일은 파기해요.</span>
+          닉네임·이메일·기종·피드백 내용을 베타테스트 개선과 교환권 발송에만 쓰고, 테스트가 끝나면 이메일은 파기해요.</span>
         </label>
         <div class="error hidden" id="err"></div>
         <button type="submit" class="cta" id="submit">피드백 보내기 🎸</button>
@@ -447,7 +415,6 @@ const TASKS = [
 ];
 /* ========================================================= */
 
-const MAX_AUDIO_MB = 10;
 const DRAFT_KEY = 'jam-beta-draft-v1';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -608,40 +575,6 @@ function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
 $('#fb').addEventListener('input', saveDraft);
 loadDraft();
 
-/* ---------- 음성 파일 ---------- */
-let audioFile = null;
-$('#audio').addEventListener('change', e => {
-  const f = e.target.files[0];
-  audioFile = null;
-  $('#audio-info').textContent = '';
-  if (!f) return;
-  if (f.size > MAX_AUDIO_MB * 1024 * 1024) {
-    $('#audio-info').textContent = `⚠️ ${MAX_AUDIO_MB}MB가 넘어요. 조금 짧게 나눠서 녹음해 주세요.`;
-    e.target.value = '';
-    return;
-  }
-  audioFile = f;
-  $('#audio-label').textContent = '다른 파일로 바꾸기';
-  $('#audio-info').textContent = `🎧 ${f.name} (${(f.size / 1024 / 1024).toFixed(1)}MB)`;
-});
-function readAudio(f) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve({
-      name: f.name,
-      mimeType: f.type || guessMime(f.name),
-      data: String(r.result).split(',')[1],
-    });
-    r.onerror = () => reject(new Error('파일을 읽지 못했어요.'));
-    r.readAsDataURL(f);
-  });
-}
-function guessMime(name) {
-  const ext = (name.split('.').pop() || '').toLowerCase();
-  return { m4a: 'audio/mp4', mp3: 'audio/mpeg', aac: 'audio/aac', amr: 'audio/amr', '3gp': 'audio/3gpp',
-    wav: 'audio/wav', ogg: 'audio/ogg' }[ext] || 'audio/mpeg';
-}
-
 /* ---------- 제출 ---------- */
 function showError(msg) {
   const el = $('#err');
@@ -660,13 +593,12 @@ $('#fb').addEventListener('submit', async e => {
 
   const btn = $('#submit');
   btn.disabled = true;
-  btn.textContent = audioFile ? '녹음 파일 올리는 중…' : '보내는 중…';
+  btn.textContent = '보내는 중…';
   try {
     d.kind = 'feedback';
     d.userAgent = navigator.userAgent;
-    d.audio = audioFile ? await readAudio(audioFile) : null;
     await send(d);
-    track('beta_feedback_submit', { overall: Number(d.overall), has_audio: audioFile ? 1 : 0 });
+    track('beta_feedback_submit', { overall: Number(d.overall) });
     clearDraft();
     go('done');
   } catch (err) {
@@ -711,9 +643,6 @@ $('#again').addEventListener('click', () => {
   $('#fb').reset();
   $$('#fb .chip.on').forEach(c => c.classList.remove('on'));
   $$('.task-detail').forEach(el => el.classList.add('hidden'));
-  audioFile = null;
-  $('#audio-info').textContent = '';
-  $('#audio-label').textContent = '+ 녹음 파일 선택하기';
   $('#saved').textContent = '';
   go('form');
 });
