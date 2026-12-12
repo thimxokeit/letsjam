@@ -48,8 +48,9 @@ gtag('config', 'G-Z0JRGB5LYK');
   .logo img { height: 28px; display: block; }
   .tab {
     border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--grey);
-    padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: all .3s ease;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: all .3s ease; white-space: nowrap;
   }
+  @media (max-width: 360px) { .topbar-inner { gap: 4px; } .tab { padding: 7px 9px; font-size: 13px; } }
   .tab.active { background: var(--black); color: #fff; }
 
   /* 공통 */
@@ -144,6 +145,12 @@ gtag('config', 'G-Z0JRGB5LYK');
   .rec-mini button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--orange); cursor: pointer; text-decoration: underline; }
   .link-wait { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--grey); }
 
+  .qa-help { background: #f9f9f9; border-radius: 24px; padding: 20px 22px; margin-top: 24px; font-size: 15px; color: var(--black-2); }
+  .qa-help b { color: var(--black); }
+  .qa-help ul { margin: 8px 0 0; padding-left: 20px; }
+  .ticket { display: inline-block; margin: 8px 0 16px; padding: 10px 20px; border-radius: 999px; background: var(--yellow); font-size: 22px; font-weight: 800; letter-spacing: .5px; }
+  .text-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--grey); text-decoration: underline; cursor: pointer; margin-right: 14px; }
+
   .done { text-align: center; padding-top: 80px; }
   .done .big { font-size: 64px; }
 
@@ -158,8 +165,9 @@ gtag('config', 'G-Z0JRGB5LYK');
 <div class="topbar">
   <div class="topbar-inner">
     <a class="logo" href="../" aria-label="JAM 홈"><img src="https://thimxokeit.github.io/letsjam/assets/jam_logo.png" alt="JAM"></a>
-    <button class="tab active" data-go="guide">1. 안내</button>
-    <button class="tab" data-go="form">2. 피드백</button>
+    <button class="tab active" data-go="guide">안내</button>
+    <button class="tab" data-go="qa">버그·문의</button>
+    <button class="tab" data-go="form">피드백</button>
   </div>
 </div>
 
@@ -200,6 +208,13 @@ gtag('config', 'G-Z0JRGB5LYK');
     </section>
 
     <section>
+      <p class="eyebrow">Anytime</p>
+      <h2>버그·궁금한 점은 바로바로 🐛</h2>
+      <p class="muted">테스트하다가 이상한 걸 발견하거나 궁금한 게 생기면, 그때그때 <b>버그·문의</b> 탭에 하나씩 남겨주세요. 남겨주실 때마다 접수 번호가 생기고, 저희가 하나씩 확인해서 고칠게요.</p>
+      <button class="link-btn" type="button" data-go="qa" style="border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer">버그·문의 남기기 →</button>
+    </section>
+
+    <section>
       <p class="eyebrow">Step 3</p>
       <h2>느낀 점 남기기 🎤</h2>
       <div class="card" style="margin-top:16px">
@@ -211,12 +226,98 @@ gtag('config', 'G-Z0JRGB5LYK');
 
     <footer>
       <div style="margin-bottom:10px">
-        <a id="cfg-contact" target="_blank" data-ga-event="contact_click" data-ga-location="beta_test" data-ga-link-name="inquiry">문의하기</a>
-        <a id="cfg-bug" target="_blank" data-ga-event="contact_click" data-ga-location="beta_test" data-ga-link-name="bug_report">버그 제보하기</a>
+        <button type="button" class="text-btn" data-go="qa">버그 제보·문의하기</button>
         <a href="../privacy/" target="_blank">개인정보처리방침</a>
       </div>
       © 2026 JAM by Sticky Studio
     </footer>
+  </main>
+
+  <!-- ============ 버그·문의 (QA) ============ -->
+  <main id="page-qa" class="hidden">
+    <div class="hero">
+      <p class="eyebrow">Bug &amp; Question</p>
+      <h1>무엇이든 하나씩<br>알려주세요 🐛</h1>
+      <p class="lead">버그, 불편한 점, 궁금한 점을 <b>하나에 한 건씩</b> 남겨주세요. 여러 개면 여러 번 보내주셔도 괜찮아요.</p>
+      <div class="qa-help">
+        <b>이렇게 써주시면 바로 고칠 수 있어요</b>
+        <ul>
+          <li>어느 화면에서 → 무엇을 눌렀더니 → 어떻게 됐는지</li>
+          <li>원래는 어떻게 될 거라고 생각했는지</li>
+          <li>스크린샷이나 화면 녹화가 있으면 최고예요 📸</li>
+        </ul>
+      </div>
+    </div>
+
+    <form id="qa" novalidate>
+      <section style="margin-top:36px">
+        <div class="field">
+          <label class="lbl">어떤 내용인가요? <span class="req">*</span></label>
+          <div class="chips" data-name="qa_type"></div>
+        </div>
+        <div class="field qa-bug-only hidden">
+          <label class="lbl">얼마나 심각한가요? <span class="req">*</span></label>
+          <div class="chips" data-name="qa_sev"></div>
+        </div>
+        <div class="field">
+          <label class="lbl">어느 화면이었나요?</label>
+          <div class="chips" data-name="qa_screen"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="qa_title">한 줄 요약 <span class="req">*</span></label>
+          <input type="text" id="qa_title" maxlength="80" placeholder="예: 모집글 작성 후 저장 누르면 앱이 꺼져요">
+        </div>
+        <div class="field">
+          <label class="lbl" for="qa_body">자세한 내용 <span class="req">*</span></label>
+          <textarea id="qa_body" style="min-height:140px" placeholder="1. 모집글 탭에서 + 버튼을 누르고&#10;2. 사진 없이 저장을 눌렀더니&#10;3. 앱이 꺼졌어요"></textarea>
+        </div>
+        <div class="field">
+          <label class="lbl">스크린샷·화면 녹화 <span class="muted" style="font-weight:600">(선택)</span></label>
+          <div class="file-box">
+            <input type="file" id="qa_file" accept="image/*,video/*">
+            <label for="qa_file" id="qa-file-label">+ 파일 선택하기</label>
+            <div class="muted" id="qa-file-info" style="margin-top:6px">10MB 이하 사진이나 짧은 영상 한 개</div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:40px">
+        <h2 style="font-size:20px">보내는 분</h2>
+        <p class="muted">한 번 입력하면 이 기기에 기억해둘게요.</p>
+        <div class="field">
+          <label class="lbl" for="qa_nickname">닉네임 <span class="req">*</span></label>
+          <input type="text" id="qa_nickname" maxlength="30" placeholder="예: 주말드러머">
+        </div>
+        <div class="field">
+          <label class="lbl" for="qa_email">이메일 <span class="req">*</span></label>
+          <input type="email" id="qa_email" placeholder="답변이 필요하면 여기로 연락드려요">
+        </div>
+        <div class="field">
+          <label class="lbl" for="qa_device">휴대폰 기종</label>
+          <input type="text" id="qa_device" maxlength="60" placeholder="예: 갤럭시 S24, 픽셀 8">
+        </div>
+        <div class="field">
+          <label class="consent">
+            <input type="checkbox" id="qa_consent">
+            <span><b>개인정보 수집·이용에 동의해요 <span class="req">*</span></b><br>
+            닉네임·이메일·기종·제보 내용·첨부 파일을 버그 수정과 답변에만 쓰고, 테스트가 끝나면 이메일과 첨부 파일은 파기해요.</span>
+          </label>
+        </div>
+        <div class="error hidden" id="qa-err"></div>
+        <button type="submit" class="cta" id="qa-submit">접수하기 🐛</button>
+      </section>
+    </form>
+  </main>
+
+  <main id="page-qadone" class="hidden">
+    <div class="done">
+      <div class="big">🛠️</div>
+      <h1>접수됐어요!</h1>
+      <div class="ticket" id="qa-ticket"></div>
+      <p class="lead">꼼꼼히 확인해서 고칠게요. 답변이 필요한 내용이면 적어주신 이메일로 연락드려요.</p>
+      <button class="cta" id="qa-again">하나 더 남기기</button>
+      <button class="cta" data-go="guide" style="background:var(--black); box-shadow:none; margin-top:12px">안내로 돌아가기</button>
+    </div>
   </main>
 
   <!-- ============ 2. 피드백 ============ -->
@@ -251,6 +352,10 @@ gtag('config', 'G-Z0JRGB5LYK');
           <input type="email" id="email" placeholder="교환권 보내드릴 주소예요">
         </div>
         <div class="field">
+          <label class="lbl">받고 싶은 교환권 <span class="req">*</span></label>
+          <div class="chips" data-name="reward"></div>
+        </div>
+        <div class="field">
           <label class="lbl" for="device">휴대폰 기종</label>
           <input type="text" id="device" maxlength="60" placeholder="예: 갤럭시 S24, 픽셀 8">
         </div>
@@ -277,7 +382,8 @@ gtag('config', 'G-Z0JRGB5LYK');
         <div class="field"><label class="lbl" for="liked">😊 좋았던 점</label><textarea id="liked"></textarea></div>
         <div class="field"><label class="lbl" for="disliked">😕 아쉽거나 불편했던 점</label><textarea id="disliked"></textarea></div>
         <div class="field"><label class="lbl" for="wish">✨ 있었으면 하는 기능</label><textarea id="wish"></textarea></div>
-        <div class="field"><label class="lbl" for="bugs">🐛 버그나 오류</label><textarea id="bugs" placeholder="어떤 화면에서 뭘 했을 때 그랬는지 알려주시면 고치기 쉬워요"></textarea></div>
+        <div class="field"><label class="lbl" for="bugs">🐛 버그나 오류</label><textarea id="bugs" placeholder="어떤 화면에서 뭘 했을 때 그랬는지 알려주시면 고치기 쉬워요"></textarea>
+          <p class="muted" style="margin:6px 0 0">버그가 여러 개라면 <button type="button" class="text-btn" data-go="qa" style="color:var(--orange);margin:0">버그·문의 탭</button>에 하나씩 남겨주시면 더 빨리 고칠 수 있어요.</p></div>
       </section>
 
       <section style="margin-top:44px">
@@ -321,12 +427,11 @@ gtag('config', 'G-Z0JRGB5LYK');
 const PAGE = {
   period: '12/13(일) ~ 12/26(토)',
   deadline: '12/26(토)까지',
-  reward: '스타벅스 교환권',
+  reward: '스타벅스·배민 중 택1',
+  rewardOptions: ['☕ 스타벅스', '🛵 배민'],   // 피드백 폼에서 고르는 보상 (시트에 그대로 저장돼요)
   groupUrl: '',   // 테스터를 구글 그룹으로 관리하면 그룹 링크, 이메일 목록이면 비워두기
   optInUrl: 'https://play.google.com/apps/testing/패키지명',   // Play Console > 비공개 테스트 > 테스터 > 웹에서 참여 링크
   storeUrl: 'https://play.google.com/store/apps/details?id=패키지명',
-  contactUrl: 'https://forms.gle/6JcnqBmy8Aaim5qv6',
-  bugUrl: 'https://forms.gle/9MV6DvcKfCKQTxbXA',
   // Apps Script 웹 앱 URL (…/exec). _apps-script/beta-feedback/Code.gs 의 doPost가 받아요.
   // 비워두면 미리보기 모드라 실제로 저장되지 않아요.
   scriptUrl: 'https://script.google.com/macros/s/AKfycbzJO5AwEP4SVFol3InR5GLY7TId-MTc-AbZ9YHMIB_oEdGSq595RSJJy0FNZj0g1N_m/exec',
@@ -365,8 +470,6 @@ document.addEventListener('click', e => {
 $('#cfg-period').textContent = PAGE.period;
 $('#cfg-deadline').textContent = PAGE.deadline;
 $('#cfg-reward').textContent = PAGE.reward;
-$('#cfg-contact').href = PAGE.contactUrl;
-$('#cfg-bug').href = PAGE.bugUrl;
 
 const steps = [
   { t: '구글 계정 확인하기', d: 'Play 스토어 앱 오른쪽 위 프로필에서, 베타 신청 때 알려주신 계정으로 로그인돼 있는지 확인해 주세요.' },
@@ -405,6 +508,9 @@ $('#task-forms').innerHTML = TASKS.map((t, i) => `
     </div>
   </div>`).join('');
 
+$('[data-name="reward"]').innerHTML = PAGE.rewardOptions
+  .map(r => `<button type="button" class="chip" data-v="${r}">${r}</button>`).join('');
+
 $$('.scale').forEach(el => {
   el.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" class="chip" data-v="${n}">${n}</button>`).join('');
 });
@@ -439,11 +545,13 @@ function syncTaskDetail(group) {
 }
 
 /* ---------- 페이지 전환 ---------- */
-// …/android-beta-test/#feedback 으로 들어오면 바로 피드백 탭이 열려요 (리마인드 메시지용)
+// …/android-beta-test/#feedback, #qa 로 들어오면 바로 그 탭이 열려요 (리마인드 메시지용)
+const HASH = { form: '#feedback', qa: '#qa' };
 function go(page) {
-  ['guide', 'form', 'done'].forEach(p => $('#page-' + p).classList.toggle('hidden', p !== page));
-  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.go === page));
-  const hash = page === 'form' ? '#feedback' : '';
+  ['guide', 'qa', 'qadone', 'form', 'done'].forEach(p => $('#page-' + p).classList.toggle('hidden', p !== page));
+  const tab = page === 'qadone' ? 'qa' : page === 'done' ? 'form' : page;
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.go === tab));
+  const hash = HASH[page] || '';
   if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   window.scrollTo(0, 0);
 }
@@ -452,6 +560,7 @@ document.addEventListener('click', e => {
   if (btn) go(btn.dataset.go);
 });
 if (location.hash === '#feedback') go('form');
+if (location.hash === '#qa') go('qa');
 
 /* ---------- 임시 저장 (이 기기 브라우저에만) ---------- */
 const TEXT_IDS = ['nickname', 'email', 'device', 'liked', 'disliked', 'wish', 'bugs'];
@@ -464,6 +573,7 @@ function collect() {
   TEXT_IDS.forEach(id => d[id] = $('#' + id).value);
   d.overall = chipValue('overall');
   d.recommend = chipValue('recommend');
+  d.reward = chipValue('reward');
   d.consent = $('#consent').checked;
   return d;
 }
@@ -490,6 +600,7 @@ function loadDraft() {
     });
     setChip('overall', d.overall);
     setChip('recommend', d.recommend);
+    setChip('reward', d.reward);
     $('#consent').checked = !!d.consent;
   } catch (e) {}
 }
@@ -543,6 +654,7 @@ $('#fb').addEventListener('submit', async e => {
   const d = collect();
   if (!d.nickname.trim()) return showError('닉네임을 입력해 주세요.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return showError('이메일 주소를 확인해 주세요.');
+  if (!d.reward) return showError('받고 싶은 교환권을 골라 주세요.');
   if (!d.overall) return showError('전체 만족도를 골라 주세요.');
   if (!d.consent) return showError('개인정보 수집·이용에 동의해 주세요.');
 
@@ -550,6 +662,7 @@ $('#fb').addEventListener('submit', async e => {
   btn.disabled = true;
   btn.textContent = audioFile ? '녹음 파일 올리는 중…' : '보내는 중…';
   try {
+    d.kind = 'feedback';
     d.userAgent = navigator.userAgent;
     d.audio = audioFile ? await readAudio(audioFile) : null;
     await send(d);
@@ -596,7 +709,7 @@ async function send(d) {
 
 $('#again').addEventListener('click', () => {
   $('#fb').reset();
-  $$('.chip.on').forEach(c => c.classList.remove('on'));
+  $$('#fb .chip.on').forEach(c => c.classList.remove('on'));
   $$('.task-detail').forEach(el => el.classList.add('hidden'));
   audioFile = null;
   $('#audio-info').textContent = '';
@@ -604,6 +717,127 @@ $('#again').addEventListener('click', () => {
   $('#saved').textContent = '';
   go('form');
 });
+
+/* =========================================================
+   버그·문의 (QA) — 하나 보낼 때마다 시트 '이슈' 탭에 티켓 한 줄 (JAM-001 …)
+   ========================================================= */
+const QA_TYPES = ['🐛 버그', '😕 불편·개선', '❓ 문의'];
+const QA_SEV = ['앱이 꺼져요', '기능이 안 돼요', '불편해요', '오타·디자인'];
+const QA_SCREENS = ['가입·로그인', '프로필', '모집글', '합주실', '찜 목록', '알림', '기타'];
+const QA_MAX_MB = 10;
+const ME_KEY = 'jam-beta-me-v1';
+const chipsHtml = list => list.map(v => `<button type="button" class="chip" data-v="${v}">${v}</button>`).join('');
+$('[data-name="qa_type"]').innerHTML = chipsHtml(QA_TYPES);
+$('[data-name="qa_sev"]').innerHTML = chipsHtml(QA_SEV);
+$('[data-name="qa_screen"]').innerHTML = chipsHtml(QA_SCREENS);
+
+// 버그일 때만 심각도 보이기
+function syncQaType() {
+  $('.qa-bug-only').classList.toggle('hidden', chipValue('qa_type') !== QA_TYPES[0]);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-name="qa_type"] .chip')) syncQaType();
+});
+
+// 닉네임·이메일·기종은 피드백 폼과 같이 써요 (이 기기에만 저장)
+function loadMe() {
+  let me = {};
+  try { me = JSON.parse(localStorage.getItem(ME_KEY) || '{}') || {}; } catch (e) {}
+  ['nickname', 'email', 'device'].forEach(k => {
+    if (!$('#qa_' + k).value) $('#qa_' + k).value = me[k] || $('#' + k).value || '';
+  });
+}
+function saveMe(me) {
+  try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch (e) {}
+  ['nickname', 'email', 'device'].forEach(k => { if (!$('#' + k).value && me[k]) $('#' + k).value = me[k]; });
+}
+loadMe();
+document.addEventListener('click', e => { if (e.target.closest('[data-go="qa"]')) loadMe(); });
+
+let qaFile = null;
+const QA_FILE_HINT = '10MB 이하 사진이나 짧은 영상 한 개';
+$('#qa_file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  qaFile = null;
+  $('#qa-file-info').textContent = QA_FILE_HINT;
+  if (!f) return;
+  if (f.size > QA_MAX_MB * 1024 * 1024) {
+    $('#qa-file-info').textContent = `⚠️ ${QA_MAX_MB}MB가 넘어요. 영상이면 짧게 잘라서 올려주세요.`;
+    e.target.value = '';
+    return;
+  }
+  qaFile = f;
+  $('#qa-file-label').textContent = '다른 파일로 바꾸기';
+  $('#qa-file-info').textContent = `📎 ${f.name} (${(f.size / 1024 / 1024).toFixed(1)}MB)`;
+});
+function readAny(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve({ name: f.name, mimeType: f.type || 'application/octet-stream', data: String(r.result).split(',')[1] });
+    r.onerror = () => reject(new Error('파일을 읽지 못했어요.'));
+    r.readAsDataURL(f);
+  });
+}
+function qaError(msg) {
+  const el = $('#qa-err');
+  el.textContent = msg;
+  el.classList.toggle('hidden', !msg);
+}
+$('#qa').addEventListener('submit', async e => {
+  e.preventDefault();
+  qaError('');
+  const isBug = chipValue('qa_type') === QA_TYPES[0];
+  const d = {
+    kind: 'issue',
+    type: chipValue('qa_type'),
+    severity: isBug ? chipValue('qa_sev') : '',
+    screen: chipValue('qa_screen'),
+    title: $('#qa_title').value.trim(),
+    body: $('#qa_body').value.trim(),
+    nickname: $('#qa_nickname').value.trim(),
+    email: $('#qa_email').value.trim(),
+    device: $('#qa_device').value.trim(),
+    consent: $('#qa_consent').checked,
+    userAgent: navigator.userAgent,
+  };
+  if (!d.type) return qaError('어떤 내용인지 골라 주세요.');
+  if (isBug && !d.severity) return qaError('얼마나 심각한지 골라 주세요.');
+  if (!d.title) return qaError('한 줄 요약을 적어 주세요.');
+  if (!d.body) return qaError('자세한 내용을 적어 주세요.');
+  if (!d.nickname) return qaError('닉네임을 입력해 주세요.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return qaError('이메일 주소를 확인해 주세요.');
+  if (!d.consent) return qaError('개인정보 수집·이용에 동의해 주세요.');
+
+  const btn = $('#qa-submit');
+  btn.disabled = true;
+  btn.textContent = qaFile ? '파일 올리는 중…' : '보내는 중…';
+  try {
+    d.file = qaFile ? await readAny(qaFile) : null;
+    const out = await send(d);
+    saveMe({ nickname: d.nickname, email: d.email, device: d.device });
+    track('beta_issue_submit', { type: d.type, severity: d.severity, has_file: qaFile ? 1 : 0 });
+    $('#qa-ticket').textContent = (out && out.ticket) || '접수 완료';
+    clearQaContent();
+    go('qadone');
+  } catch (err) {
+    qaError((err && err.message) || '전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '접수하기 🐛';
+  }
+});
+// 보낸 사람 정보와 동의는 남겨두고 내용만 비워요
+function clearQaContent() {
+  $$('#qa .chip.on').forEach(c => c.classList.toggle('on', false));
+  syncQaType();
+  $('#qa_title').value = '';
+  $('#qa_body').value = '';
+  $('#qa_file').value = '';
+  qaFile = null;
+  $('#qa-file-label').textContent = '+ 파일 선택하기';
+  $('#qa-file-info').textContent = QA_FILE_HINT;
+}
+$('#qa-again').addEventListener('click', () => go('qa'));
 </script>
 </body>
 </html>
