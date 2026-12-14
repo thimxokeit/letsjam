@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAM 고객센터 🎸</title>
+<meta name="description" content="JAM에 제보·신고·문의·피드백을 남겨요. 로그인 없이 사진과 영상도 바로 올릴 수 있어요.">
+<link rel="icon" type="image/png" href="https://thimxokeit.github.io/letsjam/assets/jam_logo_small.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAM">
+<meta property="og:url" content="https://letsjam.work/support/">
+<meta property="og:title" content="JAM 고객센터 🎸">
+<meta property="og:description" content="제보, 신고, 문의, 피드백을 한 곳에서 남겨요.">
+<meta property="og:image" content="https://thimxokeit.github.io/letsjam/assets/jam_logo.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0JRGB5LYK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Z0JRGB5LYK');
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --orange: #FC5C2B; --orange-hover: #FC784F; --orange-light: #FD9E81; --orange-bg: #FFECE6;
+    --yellow: #FFF231; --yellow-soft: #FFFAB3; --yellow-bg: #FFFDE6;
+    --black: #222222; --black-2: #4D4D4D; --grey: #A0A0A0; --grey-light: #D9D9D9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+    color: var(--black); background: #fff; line-height: 1.6; font-size: 16px;
+    word-break: keep-all; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px 80px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94);
+    backdrop-filter: blur(8px); border-bottom: 1px solid #f0f0f0;
+  }
+  .topbar-inner { max-width: 640px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; }
+  .logo img { height: 28px; display: block; }
+
+  .eyebrow { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: 38px; font-weight: 800; letter-spacing: -2px; line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: 24px; font-weight: 700; letter-spacing: -1px; line-height: 1.25; margin: 0 0 6px; }
+  .lead { font-size: 17px; color: var(--black-2); margin: 0; }
+  .muted { color: var(--grey); font-size: 14px; letter-spacing: -.35px; }
+  .hero { padding-top: 40px; }
+  .hidden { display: none !important; }
+
+  /* 유형 고르기 */
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .type {
+    text-align: left; border: 2px solid transparent; background: #f9f9f9; border-radius: 24px; padding: 18px;
+    font: inherit; color: var(--black); cursor: pointer; transition: all .3s ease;
+  }
+  .type:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+  .type .emoji { font-size: 26px; line-height: 1; display: block; margin-bottom: 10px; }
+  .type b { display: block; font-size: 17px; letter-spacing: -.5px; }
+  .type span { display: block; font-size: 13px; color: var(--black-2); margin-top: 2px; letter-spacing: -.35px; }
+  .type.on { border-color: var(--orange); background: var(--orange-bg); }
+
+  .divider { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--orange), var(--yellow)); margin: 36px 0 28px; }
+
+  /* 폼 */
+  .field { margin-top: 20px; }
+  label.lbl, .lbl { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .hint { font-size: 13px; color: var(--grey); margin: 0 0 8px; letter-spacing: -.35px; }
+  .req { color: var(--orange); }
+  input[type=text], input[type=date], textarea {
+    width: 100%; font: inherit; font-size: 16px; padding: 14px 16px; border: 1.5px solid var(--grey-light);
+    border-radius: 16px; background: #fff; color: var(--black); transition: border-color .3s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--orange); }
+  textarea { min-height: 140px; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    border: 1.5px solid var(--grey-light); background: #fff; color: var(--black-2); font: inherit; font-size: 14px;
+    font-weight: 600; padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: all .3s ease;
+  }
+  .chip.on { border-color: var(--orange); background: var(--orange); color: #fff; }
+  .other { margin-top: 8px; }
+
+  .file-box { border: 2px dashed var(--orange-light); border-radius: 20px; padding: 20px; text-align: center; background: #fff; }
+  .file-box input { display: none; }
+  .file-box label { cursor: pointer; color: var(--orange); font-weight: 700; }
+  .files { list-style: none; padding: 0; margin: 10px 0 0; text-align: left; }
+  .files li { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 8px 12px; background: #f9f9f9; border-radius: 12px; margin-top: 6px; }
+  .files li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .files button { border: 0; background: none; color: var(--grey); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
+
+  .privacy { font-size: 13px; color: var(--grey); margin-top: 24px; letter-spacing: -.35px; }
+  .privacy a { color: var(--grey); }
+  .error { color: #d93025; font-size: 14px; margin-top: 12px; font-weight: 600; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .cta {
+    display: block; width: 100%; margin-top: 28px; padding: 18px; border: 0; border-radius: 20px;
+    background: var(--orange); color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+    transition: all .3s ease; box-shadow: 0 6px 18px rgba(252,92,43,.25);
+  }
+  .cta:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(252,92,43,.3); }
+  .cta:disabled { background: var(--grey-light); box-shadow: none; transform: none; cursor: default; }
+  .cta.dark { background: var(--black); box-shadow: none; }
+
+  .done { text-align: center; padding-top: 80px; }
+  .done .big { font-size: 64px; }
+  .ticket { display: inline-block; margin: 8px 0 16px; padding: 10px 20px; border-radius: 999px; background: var(--yellow); font-size: 22px; font-weight: 800; letter-spacing: .5px; }
+
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #ebebeb; font-size: 13px; color: var(--grey); }
+  footer a { color: var(--grey); margin-right: 14px; }
+
+  @media (min-width: 720px) { h1 { font-size: 52px; } }
+  @media (max-width: 360px) { .types { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="../" aria-label="JAM 홈"><img src="https://thimxokeit.github.io/letsjam/assets/jam_logo.png" alt="JAM"></a>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="page-form">
+    <div class="hero">
+      <p class="eyebrow">JAM 고객센터</p>
+      <h1>무엇을 도와드릴까요? 🎸</h1>
+      <p class="lead">로그인 없이 바로 남길 수 있어요. 스크린샷이나 화면 녹화도 여기서 같이 올려 주세요.</p>
+    </div>
+
+    <div class="types" id="types"></div>
+
+    <form id="f" novalidate class="hidden">
+      <div class="divider"></div>
+      <h2 id="f-title"></h2>
+      <p class="muted" id="f-desc" style="margin:0"></p>
+      <div id="fields"></div>
+
+      <div class="field">
+        <span class="lbl">스크린샷 / 화면 녹화</span>
+        <p class="hint" id="file-hint"></p>
+        <div class="file-box">
+          <input type="file" id="file" accept="image/*,video/*" multiple>
+          <label for="file" id="file-label">+ 파일 선택하기</label>
+          <ul class="files" id="file-list"></ul>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="contact">이메일/닉네임</label>
+        <p class="hint">JAM에서 사용 중인 이메일이나 닉네임을 적어 주시면 진행 내용을 공유드릴게요</p>
+        <input type="text" id="contact" maxlength="100" placeholder="예: 주말드러머 / jam@example.com">
+      </div>
+
+      <!-- 사람은 안 보이는 칸이에요. 봇이 채우면 저장하지 않아요 -->
+      <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <p class="privacy">적어 주신 이메일/닉네임과 첨부 파일은 이 접수 건을 확인하고 답변드리는 데에만 써요. 자세한 내용은 <a href="../privacy/">개인정보처리방침</a>에서 볼 수 있어요.</p>
+      <div class="error hidden" id="err"></div>
+      <button type="submit" class="cta" id="submit">보내기</button>
+    </form>
+
+    <footer>
+      <a href="../">JAM 홈</a>
+      <a href="../community-policy/">커뮤니티 이용규칙</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </footer>
+  </main>
+
+  <main id="page-done" class="hidden">
+    <div class="done">
+      <div class="big">🙌</div>
+      <h1 style="font-size:32px">잘 받았어요!</h1>
+      <div class="ticket" id="ticket"></div>
+      <p class="lead" id="done-msg"></p>
+      <button class="cta dark" id="again">하나 더 남기기</button>
+    </div>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   여기만 고치면 돼요
+   ========================================================= */
+const PAGE = {
+  // Apps Script 웹 앱 URL (…/exec). _apps-script/support/Code.gs 의 doPost가 받아요.
+  // 비워두면 미리보기 모드라 실제로 저장되지 않아요.
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbzDvxetWWIr_PsH0R7xZ1FmLd3OP_f4MnKykonYzio8vao7tmJ6ncGWLdUb35UFdVy7/exec',
+  maxFiles: 3,
+  maxFileMb: 25,    // Code.gs의 MAX_FILE_MB와 맞추기
+  maxTotalMb: 30,   // Code.gs의 MAX_TOTAL_MB와 맞추기
+};
+
+// 유형별 질문. key는 Code.gs의 TYPES와 같아야 하고, 각 질문의 col은 시트 헤더 이름이에요.
+// show: { col, in: [...] } 이면 그 질문의 답이 목록 안에 있을 때만 보여요 (구글폼 섹션 이동 대신)
+const OTHER = '기타';
+const BODY_HINT = '문의 내용을 자유롭게 작성해주세요';
+const TYPES = [
+  {
+    key: 'report', hash: '#report', emoji: '🔧', label: '제보해요', short: '버그, 불편한 점, 합주실·공연장 정보',
+    title: 'JAM에 제보해요',
+    desc: 'JAM을 이용하시면서 발견한 문제나 개선이 필요하다고 느낀 점을 알려주세요.',
+    fields: [
+      { col: '상세 구분', type: 'chips', req: true, options: ['버그 제보', '이용 불편', '합주실 정보', '공연장 정보'], other: true },
+      { col: '내용', type: 'textarea', req: true, hint: '버그나 불편한 점을 자유롭게 작성해주세요',
+        placeholder: '어떤 화면에서 뭘 했을 때 그랬는지 알려주시면 고치기 쉬워요',
+        show: { col: '상세 구분', notIn: ['합주실 정보', '공연장 정보'] } },
+      { col: '제보 구분', type: 'chips', req: true, options: ['신규 장소 제보', '장소 정보 정정 요청'], other: true,
+        show: { col: '상세 구분', in: ['합주실 정보', '공연장 정보'] } },
+      { col: '상호명을 입력해 주세요', label: '상호명', type: 'text', req: true, placeholder: '예: 잼합주실 홍대점',
+        show: { col: '상세 구분', in: ['합주실 정보', '공연장 정보'] } },
+      { col: '네이버맵/카카오맵 링크나 주소를 공유해 주세요', label: '네이버맵/카카오맵 링크나 주소', type: 'text',
+        hint: '카카오맵 링크면 더 빨리 반영돼요', placeholder: 'https://place.map.kakao.com/…',
+        show: { col: '상세 구분', in: ['합주실 정보', '공연장 정보'] } },
+      { col: '정정이 필요한 내용을 작성해 주세요', label: '정정이 필요한 내용', type: 'textarea',
+        placeholder: '예: 영업시간이 바뀌었어요, 2호실이 없어졌어요',
+        show: { col: '상세 구분', in: ['합주실 정보', '공연장 정보'] } },
+    ],
+  },
+  {
+    key: 'abuse', hash: '#abuse', emoji: '🚨', label: '신고해요', short: '불쾌하거나 부적절한 행동',
+    title: 'JAM에 신고해요',
+    desc: 'JAM을 이용하시면서 불쾌하거나 부적절한 행동을 발견하셨나요? 신고 내용을 남겨주시면 확인 후 필요한 조치를 취할게요.',
+    fields: [
+      { col: '상세 구분', type: 'chips', options: ['스팸/광고', '욕설/비하 발언', '음란/불건전한 내용'], other: true },
+      { col: '내용', type: 'textarea', req: true, hint: '어떤 일이 있었는지 자유롭게 작성해주세요' },
+      { col: '신고 대상자 닉네임', type: 'text', req: true, maxlength: 50 },
+      { col: '발생 일시', type: 'date' },
+    ],
+  },
+  {
+    key: 'ask', hash: '#ask', emoji: '💬', label: '문의해요', short: '기능, 계정, 게시글 궁금한 점',
+    title: 'JAM에 문의해요',
+    desc: 'JAM을 이용하시면서 궁금한 점이 있으신가요? 문의 내용을 남겨주시면 확인 후 답변드릴게요.',
+    fields: [
+      { col: '상세 구분', type: 'chips', options: ['기능 문의', '계정/로그인 문의', '게시글/댓글 문의'], other: true },
+      { col: '내용', type: 'textarea', req: true, hint: BODY_HINT },
+    ],
+  },
+  {
+    key: 'feedback', hash: '#feedback', emoji: '💛', label: '피드백', short: '아쉬운 점, 바라는 점',
+    title: 'JAM에 피드백 남겨요',
+    desc: '그동안 JAM을 이용해 주셔서 감사드려요. 혹시 JAM을 이용하시면서 아쉬운 점이 있으셨다면, 아래에 남겨주세요.',
+    fields: [
+      { col: '내용', type: 'textarea', req: true, hint: BODY_HINT },
+    ],
+  },
+];
+/* ========================================================= */
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function track(name, params) {
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+
+let current = null;
+let files = [];
+
+$('#types').innerHTML = TYPES.map(t =>
+  `<button type="button" class="type" data-key="${t.key}"><span class="emoji">${t.emoji}</span><b>${t.label}</b><span>${t.short}</span></button>`
+).join('');
+
+function fieldHtml(f, i) {
+  const id = 'q' + i;
+  const label = f.label || f.col;
+  const req = f.req ? ' <span class="req">*</span>' : '';
+  const hint = f.hint ? `<p class="hint">${esc(f.hint)}</p>` : '';
+  let input = '';
+  if (f.type === 'chips') {
+    const opts = f.options.concat(f.other ? [OTHER] : []);
+    input = `<div class="chips" data-q="${i}">${opts.map(o => `<button type="button" class="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>` +
+      (f.other ? `<input type="text" class="other hidden" id="${id}_other" maxlength="100" placeholder="직접 입력해 주세요">` : '');
+  } else if (f.type === 'textarea') {
+    input = `<textarea id="${id}" placeholder="${esc(f.placeholder || '')}"></textarea>`;
+  } else if (f.type === 'date') {
+    input = `<input type="date" id="${id}">`;
+  } else {
+    input = `<input type="text" id="${id}" maxlength="${f.maxlength || 300}" placeholder="${esc(f.placeholder || '')}">`;
+  }
+  const lblTag = f.type === 'chips' ? `<span class="lbl">${esc(label)}${req}</span>` : `<label class="lbl" for="${id}">${esc(label)}${req}</label>`;
+  return `<div class="field" data-field="${i}">${lblTag}${hint}${input}</div>`;
+}
+
+function value(i) {
+  const f = current.fields[i];
+  if (f.type === 'chips') {
+    const on = $(`[data-q="${i}"] .chip.on`);
+    if (!on) return '';
+    if (on.dataset.v === OTHER) return $(`#q${i}_other`).value.trim() || OTHER;
+    return on.dataset.v;
+  }
+  return $('#q' + i).value.trim();
+}
+function visible(f) {
+  if (!f.show) return true;
+  const j = current.fields.findIndex(x => x.col === f.show.col);
+  const v = value(j);
+  if (f.show.in) return f.show.in.includes(v);
+  return !!v && !f.show.notIn.includes(v);
+}
+function syncVisibility() {
+  current.fields.forEach((f, i) => $(`[data-field="${i}"]`).classList.toggle('hidden', !visible(f)));
+}
+
+function selectType(key, scroll) {
+  current = TYPES.find(t => t.key === key);
+  if (!current) return;
+  $$('.type').forEach(b => b.classList.toggle('on', b.dataset.key === key));
+  $('#f-title').textContent = current.title;
+  $('#f-desc').textContent = current.desc;
+  $('#fields').innerHTML = current.fields.map(fieldHtml).join('');
+  $('#f').classList.remove('hidden');
+  $('#submit').textContent = `${current.label} 보내기`;
+  showError('');
+  syncVisibility();
+  if (history.replaceState) history.replaceState(null, '', current.hash);
+  if (scroll) $('#f').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('.type');
+  if (t) { selectType(t.dataset.key, true); track('support_type_select', { type: t.dataset.key }); return; }
+  const c = e.target.closest('.chips .chip');
+  if (c) {
+    const box = c.parentElement;
+    const was = c.classList.contains('on');
+    $$('.chip', box).forEach(x => x.classList.remove('on'));
+    if (!was) c.classList.add('on');
+    const other = $(`#q${box.dataset.q}_other`);
+    if (other) {
+      other.classList.toggle('hidden', !c.classList.contains('on') || c.dataset.v !== OTHER);
+      if (!other.classList.contains('hidden')) other.focus();
+    }
+    syncVisibility();
+  }
+});
+
+/* ---------- 첨부 ---------- */
+const MB = 1024 * 1024;
+const fileHint = () => `사진이나 영상 ${PAGE.maxFiles}개까지, 한 개에 ${PAGE.maxFileMb}MB 이하로 올려 주세요`;
+$('#file-hint').textContent = fileHint();
+function renderFiles(msg) {
+  $('#file-list').innerHTML = files.map((f, i) =>
+    `<li><span>📎 ${esc(f.name)} (${(f.size / MB).toFixed(1)}MB)</span><button type="button" data-rm="${i}">빼기</button></li>`).join('') +
+    (msg ? `<li style="background:var(--yellow-bg)"><span>⚠️ ${esc(msg)}</span></li>` : '');
+  $('#file-label').textContent = files.length ? '+ 파일 더 넣기' : '+ 파일 선택하기';
+  $('#file-label').classList.toggle('hidden', files.length >= PAGE.maxFiles);
+}
+$('#file').addEventListener('change', e => {
+  let msg = '';
+  for (const f of e.target.files) {
+    if (!/^(image|video)\//.test(f.type)) { msg = '사진이나 영상만 올릴 수 있어요.'; continue; }
+    if (f.size > PAGE.maxFileMb * MB) { msg = `${f.name}은(는) ${PAGE.maxFileMb}MB가 넘어요. 영상이면 짧게 잘라서 올려 주세요.`; continue; }
+    if (files.length >= PAGE.maxFiles) { msg = `파일은 ${PAGE.maxFiles}개까지 올릴 수 있어요.`; break; }
+    const total = files.reduce((s, x) => s + x.size, 0) + f.size;
+    if (total > PAGE.maxTotalMb * MB) { msg = `파일을 모두 합쳐 ${PAGE.maxTotalMb}MB까지 올릴 수 있어요.`; continue; }
+    files.push(f);
+  }
+  e.target.value = '';
+  renderFiles(msg);
+});
+$('#file-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]');
+  if (!b) return;
+  files.splice(Number(b.dataset.rm), 1);
+  renderFiles('');
+});
+function readFile(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve({ name: f.name, mimeType: f.type || 'application/octet-stream', data: String(r.result).split(',')[1] });
+    r.onerror = () => reject(new Error('파일을 읽지 못했어요.'));
+    r.readAsDataURL(f);
+  });
+}
+
+/* ---------- 보내기 ---------- */
+function showError(msg) {
+  $('#err').textContent = msg;
+  $('#err').classList.toggle('hidden', !msg);
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  showError('');
+  if (!current) return;
+  const answers = {};
+  for (let i = 0; i < current.fields.length; i++) {
+    const f = current.fields[i];
+    if (!visible(f)) continue;
+    const v = value(i);
+    if (f.req && !v) {
+      const label = f.label || f.col;
+      const c = label.charCodeAt(label.length - 1);
+      const josa = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '을' : '를';
+      return showError(`${label}${josa} ${f.type === 'chips' ? '골라' : '적어'} 주세요.`);
+    }
+    if (v) answers[f.col] = v;
+  }
+  const btn = $('#submit');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = files.length ? '파일 올리는 중…' : '보내는 중…';
+  try {
+    const payload = {
+      type: current.key,
+      answers,
+      contact: $('#contact').value.trim(),
+      website: $('#website').value,
+      userAgent: navigator.userAgent,
+      files: await Promise.all(files.map(readFile)),
+    };
+    const out = await send(payload);
+    track('support_submit', { type: current.key, detail: answers['상세 구분'] || '', file_count: files.length });
+    $('#ticket').textContent = (out && out.ticket) || '접수 완료';
+    $('#done-msg').textContent = payload.contact
+      ? '확인하고 남겨주신 연락처로 진행 내용을 알려드릴게요.'
+      : '소중한 의견 고마워요. 꼼꼼히 확인할게요!';
+    go('done');
+  } catch (err) {
+    showError((err && err.message) || '전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+});
+
+// Content-Type을 text/plain으로 두면 브라우저가 CORS 사전 요청을 보내지 않아서 Apps Script 응답(JSON)을 읽을 수 있어요
+async function send(d) {
+  if (!PAGE.scriptUrl) {
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      console.log('[미리보기] PAGE.scriptUrl이 비어 있어 전송 흉내만 내요', d);
+      return new Promise(r => setTimeout(() => r({ ok: true, ticket: 'CS-0001' }), 700));
+    }
+    throw new Error('아직 접수 준비 중이에요. 잠시 후 다시 시도해 주세요.');
+  }
+  let res;
+  try {
+    res = await fetch(PAGE.scriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(d),
+      redirect: 'follow',
+    });
+  } catch (e) {
+    throw new Error('인터넷 연결을 확인하고 다시 시도해 주세요. 작성한 내용은 그대로 남아 있어요.');
+  }
+  let out = null;
+  try { out = await res.json(); } catch (e) {}
+  if (!out) throw new Error('서버 응답을 읽지 못했어요. 잠시 후 다시 시도해 주세요.');
+  if (!out.ok) throw new Error(out.error || '전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+  return out;
+}
+
+function go(page) {
+  $('#page-form').classList.toggle('hidden', page !== 'form');
+  $('#page-done').classList.toggle('hidden', page !== 'done');
+  window.scrollTo(0, 0);
+}
+
+$('#again').addEventListener('click', () => {
+  const key = current && current.key;
+  files = [];
+  renderFiles('');
+  go('form');
+  if (key) selectType(key, false);
+});
+
+// letsjam.work/support/#report, #abuse, #ask, #feedback 로 들어오면 그 유형이 바로 열려요 (앱 메뉴 링크용)
+const fromHash = TYPES.find(t => t.hash === location.hash);
+if (fromHash) selectType(fromHash.key, false);
+renderFiles('');
+</script>
+</body>
+</html>
