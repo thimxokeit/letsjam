@@ -7,7 +7,7 @@
  * 페이지는 https://letsjam.work/support/ (저장소의 support/index.html) 에 있고,
  * 그 페이지가 이 웹앱의 /exec 주소로 POST를 보내면 doPost가 받아서
  *   - 유형에 맞는 탭(제보해요 / 신고해요 / 문의해요 / 피드백)에 한 줄 추가하고
- *   - 첨부한 사진·영상은 드라이브 'JAM 고객센터 첨부' 폴더에 저장한 뒤 링크를 '첨부' 열에 적어요.
+ *   - 첨부한 사진·영상은 구글폼이 쓰던 유형별 드라이브 폴더(TYPES의 folderId)에 저장한 뒤 링크를 '첨부' 열에 적어요.
  * 값은 1행 헤더 이름을 보고 맞는 열에 넣어요. 그래서 기존 구글폼 응답 탭을 그대로 써도 되고,
  * 없는 열('첨부', '접수번호' 등)은 맨 오른쪽에 자동으로 추가돼요.
  *
@@ -26,13 +26,13 @@
 
 const CONFIG = {
   SPREADSHEET_ID: '',               // 비워두면 이 스크립트가 붙어 있는 시트를 사용
-  FOLDER_NAME: 'JAM 고객센터 첨부',
+  FOLDER_NAME: 'JAM 고객센터 첨부',   // 유형에 folderId가 없거나 열 수 없을 때만 쓰는 예비 폴더
   TICKET_PREFIX: 'CS-',
   // 새 접수가 들어오면 알림 메일 받을 주소 (쉼표로 여러 개). 비워두면 메일 안 보내요
   NOTIFY_EMAILS: '',
   MAX_FILES: 3,
-  MAX_FILE_MB: 10,                  // support/index.html의 PAGE.maxFileMb와 맞추기
-  MAX_TOTAL_MB: 20,                 // support/index.html의 PAGE.maxTotalMb와 맞추기
+  MAX_FILE_MB: 25,                  // support/index.html의 PAGE.maxFileMb와 맞추기
+  MAX_TOTAL_MB: 30,                 // support/index.html의 PAGE.maxTotalMb와 맞추기
   MAX_TEXT_LEN: 5000,
 };
 
@@ -49,10 +49,13 @@ const COL = {
 const STATUS = ['신규', '확인 중', '처리 완료', '보류'];
 
 // support/index.html의 TYPES와 key·질문(col)을 맞춰 주세요.
+// folderId: 예전 구글폼 파일 업로드 폴더('JAM에 ○○해요 (File responses)' 안의
+// '스크린샷 / 화면 녹화 업로드 (File responses)'). 기존 첨부와 같은 곳에 쌓여요.
 // cols에 없는 값은 저장하지 않아요 (아무 열이나 만들어지지 않게).
 const TYPES = {
   report: {
     sheet: '제보해요', label: '제보해요',
+    folderId: '1AjEErz7-fNDYTrrK_PiORzPu3ogVdEgXW5uWaRSeSF_ubb1pLmwXeoYxuOR641l-qWvC0Lzj',
     cols: ['상세 구분', '내용', '제보 구분', '상호명을 입력해 주세요',
       '네이버맵/카카오맵 링크나 주소를 공유해 주세요', '정정이 필요한 내용을 작성해 주세요'],
     required: a => {
@@ -66,16 +69,19 @@ const TYPES = {
   },
   abuse: {
     sheet: '신고해요', label: '신고해요',
+    folderId: '1UmzI0FIrzRJ5E5VD1rH1uD7-Pw79ku3yg8LPHerkErfOy-tkqWe-VwayDZ3mg1kxjp3BOkT6',
     cols: ['상세 구분', '내용', '신고 대상자 닉네임', '발생 일시'],
     required: a => !a['내용'] ? '내용을 적어 주세요.' : !a['신고 대상자 닉네임'] ? '신고 대상자 닉네임을 적어 주세요.' : '',
   },
   ask: {
     sheet: '문의해요', label: '문의해요',
+    folderId: '1vxzxxivjuKDD87WP4niQJCwaAS1xCuaSpcdUyVX_h8UdkobMbEIcKq5IPigMTGmhA4m5KrJT',
     cols: ['상세 구분', '내용'],
     required: a => !a['내용'] ? '내용을 적어 주세요.' : '',
   },
   feedback: {
     sheet: '피드백', label: '피드백',
+    folderId: '1TEHHK6gdIp2UsTsUY4C_Nul4wRMuYtemA_Gq60JxnbnNkPIC9JQ4-S6x9Zb4jvRYaNDD32YB',
     cols: ['내용'],
     required: a => !a['내용'] ? '내용을 적어 주세요.' : '',
   },
@@ -120,8 +126,9 @@ function setup() {
     sh.getRange(2, statusCol, Math.max(sh.getMaxRows() - 1, 1))
       .setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).build());
   });
-  getFolder_();
-  Logger.log('준비 완료: 탭 %s, 폴더 "%s"', Object.keys(TYPES).map(k => TYPES[k].sheet).join(', '), CONFIG.FOLDER_NAME);
+  // 폴더를 열 수 있는지 미리 확인해요 (권한 승인도 여기서 받아요)
+  Object.keys(TYPES).forEach(key => Logger.log('%s 첨부 폴더: %s', TYPES[key].label, getFolder_(TYPES[key]).getName()));
+  Logger.log('준비 완료');
 }
 
 /* ---------- 접수 ---------- */
@@ -157,7 +164,7 @@ function submit(p) {
   }
 
   // 첨부는 락 밖에서 먼저 저장 (시간이 걸릴 수 있어서)
-  const urls = saveFiles_(list, ticket, t.label);
+  const urls = saveFiles_(list, ticket, t);
 
   const row = Object.assign({}, a);
   row[COL.time] = new Date();
@@ -209,12 +216,19 @@ function ensureCols_(sh, names) {
   return headers.concat(add);
 }
 
-function getFolder_() {
+function getFolder_(t) {
+  if (t && t.folderId) {
+    try {
+      return DriveApp.getFolderById(t.folderId);
+    } catch (e) {
+      Logger.log('%s 폴더를 열 수 없어 예비 폴더에 저장해요: %s', t.label, e);
+    }
+  }
   const it = DriveApp.getFoldersByName(CONFIG.FOLDER_NAME);
   return it.hasNext() ? it.next() : DriveApp.createFolder(CONFIG.FOLDER_NAME);
 }
 
-function saveFiles_(list, ticket, label) {
+function saveFiles_(list, ticket, t) {
   if (!list.length) return [];
   const blobs = list.map(f => {
     const mime = String(f.mimeType || '');
@@ -226,12 +240,12 @@ function saveFiles_(list, ticket, label) {
   const total = blobs.reduce((s, b) => s + b.bytes.length, 0);
   if (total > CONFIG.MAX_TOTAL_MB * 1024 * 1024) throw new Error(`파일을 모두 합쳐 ${CONFIG.MAX_TOTAL_MB}MB까지 올릴 수 있어요.`);
 
-  const folder = getFolder_();
+  const folder = getFolder_(t);
   const stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyMMdd_HHmmss');
   // 공유 설정은 건드리지 않아요 → 소유자(나)만 열 수 있음
   return blobs.map((b, i) => {
     const ext = (String(b.name || '').match(/\.[a-z0-9]+$/i) || [''])[0];
-    const name = `${ticket}_${label}_${stamp}${blobs.length > 1 ? '_' + (i + 1) : ''}${ext}`;
+    const name = `${ticket}_${t.label}_${stamp}${blobs.length > 1 ? '_' + (i + 1) : ''}${ext}`;
     return folder.createFile(Utilities.newBlob(b.bytes, b.mime, name)).getUrl();
   });
 }
