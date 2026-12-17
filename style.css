@@ -1073,6 +1073,12 @@ body {
   height: auto;
 }
 
+.store-note {
+  margin-top: 10px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
 .intro-shot {
   justify-self: center;
   width: 100%;
